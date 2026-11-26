@@ -2,7 +2,8 @@ import confetti from 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/+esm';
 
 // --- Settings ---
 const YEAR = 2026;
-const DATA_URL = `data/days-${YEAR}.json`; // built from content/ by build.py
+const DATA_URL = `data/days-${YEAR}.json`;         // built from content/ by build.py
+const RELEASES_URL = `data/releases-${YEAR}.json`; // answer keys for past days, published daily by release.py
 const TOTAL_DAYS = 24;
 const HINT1_AFTER = 5;   // wrong guesses before hint 1 is offered
 const HINT2_AFTER = 10;  // wrong guesses before hint 2 is offered
@@ -20,19 +21,22 @@ function getNow() {
     return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : new Date();
 }
 
+// unlocked: how many doors can be opened. today: today's door (or null).
+// date: days before this number are over, and their answer can be shown.
 function getSeason(now) {
     const month = now.getMonth();
     const year = now.getFullYear();
     if (month === 11) {
         const date = now.getDate();
-        return { year, unlocked: Math.min(date, TOTAL_DAYS), today: date <= TOTAL_DAYS ? date : null };
+        return { year, unlocked: Math.min(date, TOTAL_DAYS), today: date <= TOTAL_DAYS ? date : null, date };
     }
-    if (month === 0) return { year: year - 1, unlocked: TOTAL_DAYS, today: null };
-    return { year, unlocked: 0, today: null };
+    if (month === 0) return { year: year - 1, unlocked: TOTAL_DAYS, today: null, date: 99 };
+    return { year, unlocked: 0, today: null, date: 0 };
 }
 
 const now = getNow();
 const season = getSeason(now);
+const isPastDay = (day) => day < season.date;
 
 // --- Progress (saved in this browser) ---
 const progressKey = `musikkjulekalender-${season.year}`;
@@ -56,7 +60,7 @@ function normalize(text) {
     return String(text)
         .toLowerCase()
         .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '')
+        .replace(/[\u0300-\u036f]/g, '')
         .replace(/[^\p{L}\p{N}]+/gu, ' ')
         .trim();
 }
@@ -65,6 +69,8 @@ function normalize(text) {
 // per accepted answer, a fingerprint ("check") plus the encrypted answer/reveal ("data").
 // The guess is run through PBKDF2; if the first half matches a fingerprint, the
 // second half is the key that decrypts the payload. Must match build.py.
+// The same payload is also encrypted under a per-day release key ("release"),
+// which release.py publishes once the day is over.
 const encoder = new TextEncoder();
 const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const sameBytes = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
@@ -99,7 +105,14 @@ async function tryGuess(dayData, guess, iterations) {
     return entry ? decryptPayload(bits.slice(32), salt, fromB64(entry.data)) : null;
 }
 
-// --- Quiz data ---
+// Returns { answer, reveal } for a finished day once its key is published, otherwise null.
+async function getFasit(day, dayData) {
+    const { keys = {} } = await loadReleases();
+    if (!keys[day] || !dayData.release) return null;
+    return decryptPayload(fromB64(keys[day]), fromB64(dayData.salt), fromB64(dayData.release));
+}
+
+// --- Data files ---
 let quizDataPromise = null;
 function loadQuizData() {
     quizDataPromise ??= fetch(DATA_URL, { cache: 'no-cache' }).then((res) => {
@@ -109,9 +122,18 @@ function loadQuizData() {
     return quizDataPromise;
 }
 
+let releasesPromise = null;
+function loadReleases() {
+    releasesPromise ??= fetch(RELEASES_URL, { cache: 'no-cache' })
+        .then((res) => (res.ok ? res.json() : {}))
+        .catch(() => ({}));
+    return releasesPromise;
+}
+
 // --- State ---
 let currentDay = null;
-let current = null; // today's public data for the open door
+let current = null;      // public data for the open door
+let currentFasit = null; // { answer, reveal } when showing a finished day's answer
 let iterations = 0;
 let loadToken = 0;
 let checking = false;
@@ -126,6 +148,7 @@ function renderDoors() {
 
         const btn = document.createElement('button');
         btn.type = 'button';
+        btn.dataset.day = day;
         btn.className = `door door--${DOOR_COLORS[(day + Math.floor((day - 1) / 6)) % 3]}`;
         btn.classList.toggle('locked', locked);
         btn.classList.toggle('solved', solved);
@@ -133,9 +156,9 @@ function renderDoors() {
         btn.classList.toggle('active', day === currentDay);
         btn.disabled = locked;
         btn.setAttribute('aria-label', `Luke ${day}${locked ? ', låst' : solved ? ', løst' : ''}`);
-        if (day === currentDay) btn.setAttribute('aria-current', 'true');
+        btn.setAttribute('aria-haspopup', 'dialog');
         btn.innerHTML = `<span class="door-num">${day}</span>${solved ? '<span class="door-star" aria-hidden="true">★</span>' : ''}`;
-        btn.addEventListener('click', () => openDay(day, { scroll: true }));
+        btn.addEventListener('click', () => openDay(day));
 
         const li = document.createElement('li');
         li.append(btn);
@@ -160,20 +183,66 @@ function renderStatus() {
     }
 }
 
+// --- Popup ---
+let openerDay = null;
+
+function showOverlay() {
+    const overlay = $('quizOverlay');
+    if (overlay.classList.contains('hidden')) {
+        overlay.classList.remove('hidden');
+        document.body.classList.add('modal-open');
+    }
+    $('quiz').scrollTop = 0;
+    $('quiz').focus({ preventScroll: true });
+}
+
+function closeDay() {
+    if (currentDay === null) return;
+    loadToken++;
+    openerDay = currentDay;
+    currentDay = null;
+    current = null;
+    currentFasit = null;
+    $('song').pause();
+    renderReveal(null); // stops a playing video
+    $('quizOverlay').classList.add('hidden');
+    document.body.classList.remove('modal-open');
+    history.replaceState(null, '', location.pathname + location.search);
+    renderDoors();
+    document.querySelector(`.door[data-day="${openerDay}"]`)?.focus();
+}
+
+function trapFocus(event) {
+    const focusable = [...$('quiz').querySelectorAll('button, input, audio, iframe, a[href]')]
+        .filter((el) => !el.disabled && el.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement;
+    if (event.shiftKey && (active === first || active === $('quiz'))) {
+        event.preventDefault();
+        last.focus();
+    } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+    }
+}
+
 // --- Open a day ---
-async function openDay(day, { scroll = false } = {}) {
+async function openDay(day) {
     if (day > season.unlocked) return;
     const token = ++loadToken;
     currentDay = day;
     current = null;
+    currentFasit = null;
     history.replaceState(null, '', `#luke-${day}`);
     renderDoors();
 
-    $('quiz').classList.remove('hidden');
     $('opgHead').textContent = `Luke ${day}`;
     $('opgText').textContent = 'Laster …';
     setMessage('');
     $('guessInput').value = '';
+    $('guessForm').classList.remove('hidden');
     const audio = $('song');
     audio.pause();
     audio.removeAttribute('src');
@@ -182,7 +251,7 @@ async function openDay(day, { scroll = false } = {}) {
     renderHints();
     renderReveal(null);
     $('solvedBadge').classList.add('hidden');
-    if (scroll) $('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showOverlay();
 
     try {
         const data = await loadQuizData();
@@ -192,7 +261,17 @@ async function openDay(day, { scroll = false } = {}) {
 
         if (!dayData) {
             $('opgText').textContent = 'Denne luka er ikke klar ennå. Kom tilbake litt senere!';
+            $('guessForm').classList.add('hidden');
             return;
+        }
+
+        if (isPastDay(day) && !progress[day]?.solved) {
+            const fasit = await getFasit(day, dayData).catch((error) => {
+                console.error('Error decrypting fasit', error);
+                return null;
+            });
+            if (token !== loadToken) return;
+            currentFasit = fasit;
         }
 
         current = dayData;
@@ -201,7 +280,7 @@ async function openDay(day, { scroll = false } = {}) {
             audio.src = dayData.audio;
             audio.classList.remove('hidden');
         }
-        refreshQuiz({ showSolvedMessage: true });
+        refreshQuiz({ showStatusMessage: true });
     } catch (error) {
         if (token !== loadToken) return;
         console.error('Error loading day', day, error);
@@ -214,28 +293,37 @@ function setFormEnabled(enabled) {
     $('submitGuess').disabled = !enabled;
 }
 
-// Sync hints, form, badge and reveal with saved progress for the current day
-function refreshQuiz({ showSolvedMessage = false } = {}) {
+// Sync form, hints, badge and reveal with saved progress for the current day
+function refreshQuiz({ showStatusMessage = false } = {}) {
     if (!current) return;
     const p = dayProgress(currentDay);
+    const fasit = !p.solved ? currentFasit : null;
+    const finished = p.solved || !!fasit;
 
-    setFormEnabled(!p.solved);
+    $('guessForm').classList.toggle('hidden', !!fasit);
+    setFormEnabled(!finished);
     $('solvedBadge').classList.toggle('hidden', !p.solved);
     renderHints();
 
     if (p.solved && p.payload) {
         renderReveal(p.payload.reveal);
-        if (showSolvedMessage) setMessage(`Du har løst denne! Svaret var «${p.payload.answer}».`, 'success');
+        if (showStatusMessage) setMessage(`Du har løst denne! Svaret var «${p.payload.answer}».`, 'success');
+    } else if (fasit) {
+        renderReveal(fasit.reveal);
+        if (showStatusMessage) setMessage(`Fasit: «${fasit.answer}»`, 'info');
+    } else if (isPastDay(currentDay) && showStatusMessage) {
+        setMessage('Fasiten for denne luka kommer like over midnatt – du kan fortsatt gjette!', 'info');
     }
 }
 
 function renderHints() {
     const p = currentDay && current ? dayProgress(currentDay) : null;
+    const showingFasit = !!(p && !p.solved && currentFasit);
     [[1, HINT1_AFTER], [2, HINT2_AFTER]].forEach(([n, threshold], i) => {
         const btn = $(`hintBtn${n}`);
         const text = $(`hintText${n}`);
         const hint = current?.hints?.[i];
-        const available = !!(p && hint && (p.wrong >= threshold || p.solved));
+        const available = !!(p && hint && !showingFasit && (p.wrong >= threshold || p.solved));
         const opened = available && p.hintsOpened[i];
         btn.classList.toggle('hidden', !available || opened);
         text.classList.toggle('hidden', !opened);
@@ -278,7 +366,7 @@ async function checkGuess(event) {
         console.error('Error checking guess', error);
         if (!window.crypto?.subtle) {
             $('oldBrowser').classList.remove('hidden');
-            setMessage('Nettleseren din kan ikke sjekke svar. Se meldingen øverst.', 'error');
+            setMessage('Nettleseren din kan ikke sjekke svar. Se meldingen øverst på siden.', 'error');
         } else {
             setMessage('Noe gikk galt. Prøv igjen.', 'error');
         }
@@ -287,7 +375,7 @@ async function checkGuess(event) {
         return;
     }
     checking = false;
-    if (day !== currentDay) return; // user switched door while checking
+    if (day !== currentDay) return; // user closed or switched door while checking
 
     const p = dayProgress(day);
     if (payload) {
@@ -347,7 +435,7 @@ function renderReveal(link) {
 // --- Effects ---
 function celebrate() {
     const colors = ['#f0c35a', '#c63a3a', '#2e7d5b', '#fbf3e4'];
-    const opts = { particleCount: 90, spread: 70, startVelocity: 45, colors, disableForReducedMotion: true };
+    const opts = { particleCount: 90, spread: 70, startVelocity: 45, colors, zIndex: 200, disableForReducedMotion: true };
     confetti({ ...opts, angle: 60, origin: { x: 0, y: 0.7 } });
     confetti({ ...opts, angle: 120, origin: { x: 1, y: 0.7 } });
 }
@@ -373,10 +461,19 @@ function makeSnow(count = 45) {
 $('guessForm').addEventListener('submit', checkGuess);
 $('hintBtn1').addEventListener('click', () => openHint(0));
 $('hintBtn2').addEventListener('click', () => openHint(1));
+$('closeQuiz').addEventListener('click', closeDay);
+$('quizOverlay').addEventListener('click', (event) => {
+    if (event.target === event.currentTarget) closeDay(); // click on the dark background
+});
+document.addEventListener('keydown', (event) => {
+    if ($('quizOverlay').classList.contains('hidden')) return;
+    if (event.key === 'Escape') closeDay();
+    else if (event.key === 'Tab') trapFocus(event);
+});
 
 makeSnow();
 renderDoors();
 
+// A link like .../#luke-3 opens that door directly
 const fromHash = Number((location.hash.match(/^#luke-(\d+)$/) || [])[1]);
-const startDay = fromHash >= 1 && fromHash <= season.unlocked ? fromHash : season.today;
-if (startDay) openDay(startDay);
+if (fromHash >= 1 && fromHash <= season.unlocked) openDay(fromHash);

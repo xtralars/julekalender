@@ -26,8 +26,11 @@
         <nav class="calendar" aria-label="Luker">
             <ol id="doors" class="doors"></ol>
         </nav>
+    </div>
 
-        <section id="quiz" class="quiz hidden" aria-live="polite">
+    <div id="quizOverlay" class="overlay hidden">
+        <section id="quiz" class="quiz" role="dialog" aria-modal="true" aria-labelledby="opgHead" tabindex="-1">
+            <button type="button" id="closeQuiz" class="close-btn" aria-label="Lukk luka">✕</button>
             <div class="quiz-head">
                 <h2 id="opgHead">Luke</h2>
                 <span id="solvedBadge" class="badge hidden">★ Løst</span>

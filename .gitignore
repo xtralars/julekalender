@@ -7,3 +7,7 @@ content/
 # Only the renamed files in lydfiler/2026/ (luke1.m4a ...) are published.
 /lydfiler/*
 !/lydfiler/2026/
+
+# Generated on GitHub every night by release.py - a local test copy must never be committed
+data/releases-*.json
+__pycache__/

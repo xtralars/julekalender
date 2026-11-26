@@ -151,23 +151,86 @@ h1 {
     50%      { box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.22), 0 0 20px 3px rgba(240, 195, 90, 0.55); }
 }
 
-/* --- 4. Quiz panel --- */
+/* --- 4. Quiz popup --- */
+body.modal-open {
+    overflow: hidden;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(4, 9, 18, 0.68);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    animation: fade-in 0.2s ease-out;
+}
+
 .quiz {
-    margin-top: 28px;
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 26px;
-    background: var(--panel);
+    background: linear-gradient(180deg, #1d3560, #13264a);
     border: 1px solid var(--panel-border);
-    border-radius: var(--radius);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    scroll-margin-top: 16px;
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(240, 195, 90, 0.15);
+    animation: pop-in 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.quiz:focus {
+    outline: none;
+}
+
+.close-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--cream);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.close-btn:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+}
+
+@keyframes pop-in {
+    from { opacity: 0; transform: scale(0.92) translateY(12px); }
+}
+
+@keyframes slide-up {
+    from { transform: translateY(100%); }
 }
 
 .quiz-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
+    padding-right: 48px; /* room for the close button */
 }
 
 #opgHead {
@@ -253,6 +316,7 @@ h1 {
 
 .message.success { color: #9fe3b5; }
 .message.error   { color: #ffb4a8; }
+.message.info    { color: var(--gold); font-size: 1.15rem; }
 
 /* --- 6. Hints --- */
 .hints {
@@ -343,13 +407,27 @@ h1 {
 @media (max-width: 560px) {
     .page { padding: 24px 14px 56px; }
     .doors { grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .quiz { padding: 18px; }
     .guess-form { flex-direction: column; }
     #submitGuess { padding: 14px; }
+
+    /* Popup becomes a sheet that slides up from the bottom */
+    .overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .quiz {
+        max-height: 92vh;
+        max-height: 92dvh;
+        padding: 22px 18px calc(22px + env(safe-area-inset-bottom));
+        border-radius: 20px 20px 0 0;
+        animation: slide-up 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     #snow { display: none; }
+    .overlay, .quiz { animation: none; }
     .door, #submitGuess { transition: none; }
     .door.today { animation: none; }
 }

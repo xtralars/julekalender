@@ -12,6 +12,11 @@ fingerprint so the page can recognise a correct guess; the second half is a key
 that encrypts the nicely spelled answer and the reveal video. Without guessing
 the answer, neither can be read from the browser.
 
+The same payload is also encrypted with a per-day "release key" derived from
+content/secret.key. release.py publishes the keys for days that are over, so
+the page can show yesterday's answer. Keep secret.key private (it is also stored
+as the RELEASE_KEY secret on GitHub).
+
 Must stay in sync with normalize() and decryptPayload() in script.js.
 """
 import base64
@@ -29,11 +34,12 @@ ITERATIONS = 250_000
 ROOT = Path(__file__).parent
 SOURCE = ROOT / "content" / f"days-{YEAR}.json"
 OUTPUT = ROOT / "data" / f"days-{YEAR}.json"
+KEY_FILE = ROOT / "content" / "secret.key"
 
 
 def normalize(text):
     text = unicodedata.normalize("NFD", str(text).lower())
-    text = "".join(ch for ch in text if not "̀" <= ch <= "ͯ")
+    text = "".join(ch for ch in text if not "\u0300" <= ch <= "\u036f")
     return re.sub(r"[\W_]+", " ", text).strip()
 
 
@@ -54,12 +60,24 @@ def encrypt(key, nonce, plaintext):
     return bytes(out)
 
 
+def release_key(master, day):
+    return hmac.new(master, f"musikkjulekalender-{YEAR}-luke-{day}".encode(), hashlib.sha256).digest()
+
+
+def load_or_create_master_key():
+    if not KEY_FILE.exists():
+        KEY_FILE.write_text(secrets.token_hex(32) + "\n")
+        print(f"Laget ny hemmelig nøkkel i {KEY_FILE.relative_to(ROOT)} – legg den inn som RELEASE_KEY på GitHub.")
+    return bytes.fromhex(KEY_FILE.read_text().strip())
+
+
 def is_todo(value):
     return not value or "TODO" in str(value)
 
 
 def main():
     source = json.loads(SOURCE.read_text(encoding="utf-8"))
+    master = load_or_create_master_key()
     days, skipped = {}, []
 
     for name, day in sorted(source.items(), key=lambda kv: int(kv[0].replace("Day", ""))):
@@ -90,6 +108,7 @@ def main():
             "audio": day.get("audioFileRef", ""),
             "salt": b64(salt),
             "answers": entries,
+            "release": b64(encrypt(release_key(master, int(number)), salt, payload)),
         }
 
         audio = ROOT / day.get("audioFileRef", "")

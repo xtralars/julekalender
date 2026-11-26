@@ -8,13 +8,14 @@
     "Originalen kom i 1988, og en countryversjon ble en stor hit i 2023."
    ],
    "audio": "lydfiler/2026/luke1.m4a",
-   "salt": "33ma648K+cMtu28m8SU5GQ==",
+   "salt": "VPIL0L5b2o3GDBsW5ASFaQ==",
    "answers": [
     {
-     "check": "41czk+MQ3BhCVWP3UXjJ8wj6Zw9SKMemq02MUyoZV18=",
-     "data": "UGOYrpzt/nG5cB5ThCzAGx+ARQOzNlXO/FV2xphOze7EgdqeZV4p+s4dX8GWOTQernWQ2lDOtGXb/eh0oRo/oVdSa8UdFfMwFwQWHYLECg=="
+     "check": "GPrG3F6wGex7lFoCzwzjoLCMkAw53EkvnZDL2isa/sg=",
+     "data": "nLXTnc5+6rvWXGO6Y5boiZaSRxtAY5hXo+s1BzQ44BDjiWKffQpIvKDvBjpXHn38apmpnvPutYJeh6B0wPy7e4FVwy5SwKkEmknB6+dOiw=="
     }
-   ]
+   ],
+   "release": "fhHIAru1LG/gzBzDcow/6252y0WrClw9s9TItqLQpvHec9yk9haSYYCeSAR1jz9kv991NCH8gCdVzQZl11GqGXYJAIA1EAH6CHtCnxbVNQ=="
   },
   "2": {
    "quizText": "Ikke en artist, men hvilken person har denne kjenningsmelodien?",
@@ -23,17 +24,18 @@
     "Han krysset Canada til fots, med kano og hundespann – en tur som tok over to år."
    ],
    "audio": "lydfiler/2026/luke2.m4a",
-   "salt": "+i8tvODZY66JjcM59y8ZJA==",
+   "salt": "gCq5MemCzsQNZxPasgUHng==",
    "answers": [
     {
-     "check": "YYRzRjWcynaz0MpNks31Cz/Im6vEe0ZtqfBSutbqH34=",
-     "data": "2W8FuCA18yFyjw1l+Sto6Hti9TRW1C7aFgEDkmR0wC/M9FBrtf4u"
+     "check": "Y4921ZbVA8bFT0ACTci1PYFrZbSNnIu4jKsMGA15X+I=",
+     "data": "BBwsbJxwPf1fzEkExftdQRHQ7nly2bwJ8z+5FB+AHK0Dzgcbp9IG"
     },
     {
-     "check": "ohLTShEYG88oPVXKXx5AmJJNvabbu9sVFFNvs3P7mo0=",
-     "data": "XYXtjfRXNwrfREPRiELGCWQFBxzakQTZNTMBp6YgjfrZizWEbOi1"
+     "check": "CwEx6eiww/27mvllbRYXt1KMWdOB0SP1ksc7NKdGslk=",
+     "data": "AITBnznzNI1bhE/ivMi5GqmmEJfx3IYVE8noSI0EdMW0T23TrbIT"
     }
-   ]
+   ],
+   "release": "iNLwK6orDWyN31YjqQbrCYkfr5oTbI04mYDdO9dCjnlH4zpa38ha"
   },
   "3": {
    "quizText": "Hvilken sang?",
@@ -42,13 +44,14 @@
     "Chris Stapleton, 2015 (opprinnelig spilt inn av David Allan Coe)."
    ],
    "audio": "lydfiler/2026/luke3.m4a",
-   "salt": "jBV9ggEDPoYzGHdtdtoK8Q==",
+   "salt": "F6Ko6E4eq6RZ1pr6o1cQVA==",
    "answers": [
     {
-     "check": "gVlomOwGC5XtesG5+xFEbyBfoZKsEXLu/nJJnvgMM1M=",
-     "data": "M2XYIl9rEuHiJpd8xTHvtGYpXjNr/RWinOcyhpwLFenAgixMXPa7mPejZz+aTVaaIpQnmAcH5aIjYI/AF13eyqOaJAeiPuIKc4blHvGb6ftyUl7jHfmXog=="
+     "check": "xOIO0ZZ0LVlJRPufHMRAlHuiUhIMEdlKwuRcysmYuEw=",
+     "data": "f7LQT321nuc+ti8SsJiDcPuTC41L9wQVkgK2RQSsQ6CoJ+I7E13ZPUKlCqiqvuEGjfMyfdWTDsgWPj1zBtKQUI+/LplxXhejfC0VtFixA70YcJzn9P5YSw=="
     }
-   ]
+   ],
+   "release": "4m0ef7+4gzyMdf5bcwREJzjIdFcrhnoEenMkx3pKiHxQAgDJMCykuZSYg91Fm7nPPHY8yNQAnjy37kLAuK+CmdPTnHmJECFKcMl5hvEZnNkXWzF3f1gXDw=="
   },
   "4": {
    "quizText": "Drøm deg bort med denne godlåta",
@@ -57,13 +60,14 @@
     "Siste spor på Weezers debutalbum, «The Blue Album» (1994)."
    ],
    "audio": "lydfiler/2026/luke4.m4a",
-   "salt": "17ZN3UFsuIJ9jjZCU657qw==",
+   "salt": "3DX8LR9DMCoWH9aF56mfhg==",
    "answers": [
     {
-     "check": "x0zINbX2hfLrbCJ7MHZdvTqm3Uc28CuWNnJwF6zV/ks=",
-     "data": "aV99iklPktUt/4Mll1q0pm1q9qmlAcIsD98cPO1Olg5YV0CDFna0hE43KazNo8IT4d4kW2BI/AERs0ezz2os8ZcZLNv8+xITBzmJna9Q4X05GRy0AQ=="
+     "check": "UER0nlCb2rOlZyAYaVtebEfiFYUmtUxGW02AhMYlu/M=",
+     "data": "KAqLOOkuDf8dPAe3KVDYEPhSq/qjgGN9QKyPIKw8opDv69xaDTUlez4gAw6EWRqI5VZOpP6ExpMPWuB7tXG1FqPWTb8GNwzvX/+O3bvvSzFhTiz9EA=="
     }
-   ]
+   ],
+   "release": "zbAnUU0WGd/gYYEizhc2mBiK/2oQGSigjeoO6lx6p6Tq4e+dzI0c/hgK65c8qh9TPTisy4u67aBD9rDcPgqRZV5JTdS6S/5TIchgnlXtJSCfzuTl5w=="
   }
  }
 }
