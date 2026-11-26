@@ -1,44 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="no">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
     <title>Musikkjulekalender</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="game-container">
-        <header>
+    <div id="snow" aria-hidden="true"></div>
+
+    <div class="page">
+        <header class="site-header">
+            <p class="eyebrow">Gjett låta – én luke hver dag</p>
             <h1>Musikkjulekalender</h1>
+            <p id="statusLine" class="status-line"></p>
+            <p id="oldBrowser" class="old-browser hidden" role="alert">
+                Nettleseren din er for gammel til å sjekke svar. Oppdater telefonen eller prøv en annen nettleser.
+                Sjekk også at adressen starter med <strong>https://</strong>.
+            </p>
         </header>
-        <main>
-            <div class="audio-display">
-                <audio controls id="song">
-                    <source id="audioSource" type="audio/mp3">
-                    Your browser does not support the audio element.
-                </audio>
+
+        <nav class="calendar" aria-label="Luker">
+            <ol id="doors" class="doors"></ol>
+        </nav>
+
+        <section id="quiz" class="quiz hidden" aria-live="polite">
+            <div class="quiz-head">
+                <h2 id="opgHead">Luke</h2>
+                <span id="solvedBadge" class="badge hidden">★ Løst</span>
             </div>
-            <div class="content-display">
-                <h2 id="opgHead">Luke 1</h2>
-                <p id="opgText">Oppgave tekst</p>
-            </div>
-            <div class="input-section">
-                <div class="input-wrapper">
-                    <input type="text" id="guessInput" placeholder="Enter your guess">
-                    <ul id="suggestions" class="suggestions-list"></ul>
-                </div>
-                <button id="submitGuess">Submit</button>
-            </div>
+            <p id="opgText" class="quiz-text"></p>
+
+            <audio controls id="song" preload="none">
+                Nettleseren din støtter ikke lydavspilling.
+            </audio>
+
+            <form id="guessForm" class="guess-form" autocomplete="off">
+                <label for="guessInput" class="visually-hidden">Ditt svar</label>
+                <input type="text" id="guessInput" placeholder="Skriv inn låttittelen">
+                <button type="submit" id="submitGuess">Gjett</button>
+            </form>
+
+            <p class="message" id="message"></p>
+
             <div class="hints">
-                <button id="hintBtn1" class="hidden">Hint 1</button>
-                <p id="hintText1" class="hidden"></p>
-                <button id="hintBtn2" class="hidden">Hint 2</button>
-                <p id="hintText2" class="hidden"></p>
+                <button type="button" id="hintBtn1" class="hint-btn hidden">Vis hint 1</button>
+                <p id="hintText1" class="hint-text hidden"></p>
+                <button type="button" id="hintBtn2" class="hint-btn hidden">Vis hint 2</button>
+                <p id="hintText2" class="hint-text hidden"></p>
             </div>
-            <div class="message" id="message"></div>
-            <div id="revealAnswer" class="hidden"></div>
-        </main>
+
+            <div id="revealAnswer" class="reveal hidden"></div>
+        </section>
     </div>
+
+    <script>
+        // Plain old-style script so it also runs on browsers too old for script.js
+        (function () {
+            var ok = !!(window.crypto && window.crypto.subtle) && 'noModule' in document.createElement('script');
+            try { new RegExp('\\p{L}', 'u'); new Function('var a; a ??= 1;'); } catch (e) { ok = false; }
+            if (!ok) document.getElementById('oldBrowser').classList.remove('hidden');
+        })();
+    </script>
     <script type="module" src="script.js"></script>
 </body>
 </html>

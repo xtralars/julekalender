@@ -1,0 +1,69 @@
+{
+ "iterations": 250000,
+ "days": {
+  "1": {
+   "quizText": "Vi starter årets julekalender fort",
+   "hints": [
+    "Tittelen handler om et kjøretøy.",
+    "Originalen kom i 1988, og en countryversjon ble en stor hit i 2023."
+   ],
+   "audio": "lydfiler/2026/luke1.m4a",
+   "salt": "33ma648K+cMtu28m8SU5GQ==",
+   "answers": [
+    {
+     "check": "41czk+MQ3BhCVWP3UXjJ8wj6Zw9SKMemq02MUyoZV18=",
+     "data": "UGOYrpzt/nG5cB5ThCzAGx+ARQOzNlXO/FV2xphOze7EgdqeZV4p+s4dX8GWOTQernWQ2lDOtGXb/eh0oRo/oVdSa8UdFfMwFwQWHYLECg=="
+    }
+   ]
+  },
+  "2": {
+   "quizText": "Ikke en artist, men hvilken person har denne kjenningsmelodien?",
+   "hints": [
+    "Han er Norges mest kjente villmarksmann.",
+    "Han krysset Canada til fots, med kano og hundespann – en tur som tok over to år."
+   ],
+   "audio": "lydfiler/2026/luke2.m4a",
+   "salt": "+i8tvODZY66JjcM59y8ZJA==",
+   "answers": [
+    {
+     "check": "YYRzRjWcynaz0MpNks31Cz/Im6vEe0ZtqfBSutbqH34=",
+     "data": "2W8FuCA18yFyjw1l+Sto6Hti9TRW1C7aFgEDkmR0wC/M9FBrtf4u"
+    },
+    {
+     "check": "ohLTShEYG88oPVXKXx5AmJJNvabbu9sVFFNvs3P7mo0=",
+     "data": "XYXtjfRXNwrfREPRiELGCWQFBxzakQTZNTMBp6YgjfrZizWEbOi1"
+    }
+   ]
+  },
+  "3": {
+   "quizText": "Hvilken sang?",
+   "hints": [
+    "Tittelen inneholder en type brennevin.",
+    "Chris Stapleton, 2015 (opprinnelig spilt inn av David Allan Coe)."
+   ],
+   "audio": "lydfiler/2026/luke3.m4a",
+   "salt": "jBV9ggEDPoYzGHdtdtoK8Q==",
+   "answers": [
+    {
+     "check": "gVlomOwGC5XtesG5+xFEbyBfoZKsEXLu/nJJnvgMM1M=",
+     "data": "M2XYIl9rEuHiJpd8xTHvtGYpXjNr/RWinOcyhpwLFenAgixMXPa7mPejZz+aTVaaIpQnmAcH5aIjYI/AF13eyqOaJAeiPuIKc4blHvGb6ftyUl7jHfmXog=="
+    }
+   ]
+  },
+  "4": {
+   "quizText": "Drøm deg bort med denne godlåta",
+   "hints": [
+    "Amerikansk band fra 90-tallet, kjent for «Buddy Holly».",
+    "Siste spor på Weezers debutalbum, «The Blue Album» (1994)."
+   ],
+   "audio": "lydfiler/2026/luke4.m4a",
+   "salt": "17ZN3UFsuIJ9jjZCU657qw==",
+   "answers": [
+    {
+     "check": "x0zINbX2hfLrbCJ7MHZdvTqm3Uc28CuWNnJwF6zV/ks=",
+     "data": "aV99iklPktUt/4Mll1q0pm1q9qmlAcIsD98cPO1Olg5YV0CDFna0hE43KazNo8IT4d4kW2BI/AERs0ezz2os8ZcZLNv8+xITBzmJna9Q4X05GRy0AQ=="
+    }
+   ]
+  }
+ }
+}

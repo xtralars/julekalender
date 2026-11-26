@@ -1,216 +1,355 @@
-/* --- 1. GLOBALS & BODY STYLES --- */
+/* --- 1. Theme --- */
+:root {
+    --night-1: #0a1424;
+    --night-2: #15294a;
+    --cream: #fbf3e4;
+    --muted: #b8c3d8;
+    --gold: #f0c35a;
+    --red: #b8363a;
+    --green: #22644c;
+    --blue: #2b4878;
+    --panel: rgba(255, 255, 255, 0.06);
+    --panel-border: rgba(255, 255, 255, 0.13);
+    --radius: 16px;
+    --title-font: 'Mountains of Christmas', Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html { color-scheme: dark; }
+
 body {
-    /* Christmas Background: Dark, warm base */
-    background-color: #1a1a1a;
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><pattern id="p" width="50" height="50" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="3" fill="rgba(255, 255, 255, 0.1)"/></pattern></defs><rect width="100%" height="100%" fill="url(%23p)"/></svg>');
-    
-    font-family: 'Arial', sans-serif;
-    color: #f7f7f7; /* Light text for dark background */
     margin: 0;
-    padding: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
     min-height: 100vh;
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    color: var(--cream);
+    background:
+        radial-gradient(1100px 520px at 50% -8%, rgba(70, 110, 170, 0.55), transparent 65%),
+        linear-gradient(180deg, var(--night-2), var(--night-1));
+    background-attachment: fixed;
 }
 
-/* --- 2. CONTAINER & HEADER --- */
-.game-container {
-    background-color: #2c3e50; /* Deep winter blue/green */
-    border: 5px solid #c0392b; /* Bold Christmas Red Border */
-    border-radius: 15px;
-    padding: 30px;
-    width: 100%;
-    max-width: 600px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), /* Shadow for depth */
-                0 0 50px rgba(255, 215, 0, 0.2); /* Subtle golden glow */
+.page {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 36px 20px 72px;
+}
+
+/* --- 2. Header --- */
+.site-header {
     text-align: center;
+    margin-bottom: 28px;
 }
 
-header h1 {
-    font-family: 'Georgia', serif; 
-    color: #f1c40f; /* Golden Yellow */
-    text-shadow: 2px 2px #c0392b; /* Red shadow for pop */
-    margin-bottom: 25px;
-    font-size: 2.5em;
-    letter-spacing: 2px;
+.eyebrow {
+    margin: 0 0 6px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
 }
 
-/* --- 3. AUDIO & CONTENT DISPLAY --- */
-.audio-display {
-    margin-bottom: 20px;
+h1 {
+    margin: 0;
+    font-family: var(--title-font);
+    font-size: clamp(2.5rem, 9vw, 4.2rem);
+    line-height: 1.05;
+    color: var(--cream);
+    text-shadow: 0 3px 0 #7d2226, 0 0 28px rgba(240, 195, 90, 0.35);
 }
 
-#song {
-    width: 60%;
-    border: 3px solid #f1c40f; /* Festive Green border */
-    border-radius: 30px;
+.status-line {
+    margin: 12px 0 0;
+    color: var(--muted);
 }
 
-.content-display {
-    background-color: #34495e; /* Slightly lighter background for the content box */
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 25px;
-    border-left: 5px solid #e74c3c; /* Red highlight bar */
-}
-
-#opgHead {
-    font-family: 'Georgia', serif;
-    color: #f1c40f;
-    text-shadow: 2px 2px #c0392b; 
-    font-size: 1.5em;
-    margin-top: 0;
-}
-
-#opgText {
-    font-size: 1.1em;
+.old-browser {
+    margin: 16px auto 0;
+    max-width: 520px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #fbe3df;
+    color: #6b1c1c;
+    font-weight: 600;
     line-height: 1.5;
 }
 
-/* --- 4. INPUT & SUBMIT SECTION --- */
-.input-section {
-    display: flex;
-    flex-direction: column;
+/* --- 3. Calendar doors --- */
+.doors {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
     gap: 10px;
-    margin-bottom: 20px;
-    align-items: center;
 }
 
-.input-wrapper {
-    flex-grow: 1;
-    position: relative; /* Keep this for autocompletion later! */
+.door {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    font: inherit;
+    color: var(--cream);
+    cursor: pointer;
+    box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.22), 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.door--red   { background: linear-gradient(160deg, #cf4549, var(--red)); }
+.door--green { background: linear-gradient(160deg, #2c7a5d, var(--green)); }
+.door--blue  { background: linear-gradient(160deg, #375a92, var(--blue)); }
+
+.door-num {
+    font-family: var(--title-font);
+    font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.door-star {
+    position: absolute;
+    top: 4px;
+    right: 7px;
+    font-size: 0.95rem;
+    color: var(--gold);
+}
+
+.door:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: var(--gold);
+}
+
+.door:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.door.today {
+    border-color: var(--gold);
+    animation: glow 2.6s ease-in-out infinite;
+}
+
+.door.active {
+    border-color: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 3px var(--gold), 0 6px 16px rgba(0, 0, 0, 0.4);
+    animation: none;
+}
+
+.door.locked {
+    cursor: not-allowed;
+    opacity: 0.35;
+    filter: saturate(0.4);
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.22), 0 0 0 rgba(240, 195, 90, 0); }
+    50%      { box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.22), 0 0 20px 3px rgba(240, 195, 90, 0.55); }
+}
+
+/* --- 4. Quiz panel --- */
+.quiz {
+    margin-top: 28px;
+    padding: 26px;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    scroll-margin-top: 16px;
+}
+
+.quiz-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#opgHead {
+    margin: 0;
+    font-family: var(--title-font);
+    font-size: 2.1rem;
+    color: var(--gold);
+}
+
+.badge {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #2a1d05;
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.quiz-text {
+    margin: 10px 0 18px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+#song {
+    display: block;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+/* --- 5. Guess form --- */
+.guess-form {
+    display: flex;
+    gap: 10px;
 }
 
 #guessInput {
-    padding: 12px;
-    border: 2px solid #bdc3c7;
-    border-radius: 5px;
-    width: 100%;
-    box-sizing: border-box;
-    font-size: 1em;
-    color: #333; /* Dark text in input */
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: var(--cream);
+    color: #1d1d1d;
+    font: inherit;
+    font-size: 1.05rem;
+}
+
+#guessInput:focus {
+    outline: none;
+    border-color: var(--gold);
 }
 
 #submitGuess {
-    background-color: #c0392b; /* Red Button */
-    color: white;
-    padding: 10px 20px;
+    padding: 0 26px;
     border: none;
-    border-radius: 5px;
+    border-radius: 12px;
+    background: var(--red);
+    color: #fff;
+    font: inherit;
+    font-weight: 800;
+    font-size: 1.05rem;
     cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.2s, transform 0.1s;
+    transition: background-color 0.15s, transform 0.1s;
 }
 
-#submitGuess:hover {
-    background-color: #e74c3c; /* Lighter Red on hover */
+#submitGuess:hover:not(:disabled) {
+    background: #d4464a;
     transform: translateY(-1px);
 }
 
-/* --- 5. HINTS & MESSAGES --- */
-.hints {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-
-.hints button {
-    background-color: #f1c40f; /* Golden Button */
-    color: #333;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    flex-grow: 1;
-    transition: background-color 0.2s;
-}
-
-.hints button:hover:not(:disabled) {
-    background-color: #f1c40f; 
-}
-
-.hints button:disabled {
-    background-color: #7f8c8d; /* Grey when disabled/used */
+#guessInput:disabled,
+#submitGuess:disabled {
+    opacity: 0.5;
     cursor: not-allowed;
 }
 
-#hintText1, #hintText2 {
-    background-color: #f1c40f; /* Golden background for the hint text itself */
-    color: #333; /* Dark text for readability */
-    padding: 10px;
-    border-radius: 5px;
-    margin-top: 5px;
-    font-style: italic;
-    text-align: left;
-}
-
 .message {
-    padding: 10px;
-    border-radius: 5px;
-    font-weight: bold;
-    min-height: 20px; /* To prevent layout shift */
+    min-height: 1.5em;
+    margin: 14px 0 0;
+    font-weight: 700;
 }
 
-/* --- 6. UTILITY CLASS (HIDDEN) --- */
-.hidden {
-    display: none !important; 
+.message.success { color: #9fe3b5; }
+.message.error   { color: #ffb4a8; }
+
+/* --- 6. Hints --- */
+.hints {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
 }
 
-/* --- 7. REVEAL ANSWER (IFRAME) --- */
-#revealAnswer {
-    margin-top: 20px;
-    /* Center the iframe */
-    display: flex; 
-    justify-content: center;
-}
-
-#revealAnswer iframe {
-    /* Optional: Style the video container border */
-    border: 5px double #f1c40f; 
+.hint-btn {
+    align-self: flex-start;
+    padding: 9px 16px;
+    border: 2px dashed var(--gold);
     border-radius: 10px;
+    background: transparent;
+    color: var(--gold);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
 }
-/* --- MOBILE RESPONSIVENESS (Media Query) --- */
-@media (max-width: 450px) {
-    
-    /* 1. Scale Down Main Container Padding and Border */
-    .game-container {
-        /* Reduce padding and border on very small screens */
-        padding: 15px; 
-        border: 5px solid #c0392b;
-        /* Ensure it takes up almost all the width to maximize space */
-        width: 95%; 
-    }
-    
-    /* 2. Adjust Header Font Size */
-    header h1 {
-        font-size: 1.8em;
-    }
 
-    /* 3. Stack Input and Button */
-    /* On tiny screens, stacking the input and submit button works best */
-    .input-section {
-        flex-direction: column;
-        gap: 15px;
-    }
-    
-    #submitGuess {
-        width: 100%; /* Make the button full width */
-        padding: 15px 0;
-    }
-    
-    /* 4. Adjust Hint Layout */
-    .hints {
-        /* Ensure buttons stack nicely instead of side-by-side */
-        flex-direction: column; 
-    }
-    
-    /* 5. Scale Down Video Embed */
-    /* Ensure the video embed doesn't overflow */
-    #revealAnswer iframe {
-        width: 100%;
-        height: 250px; /* Use a fixed height appropriate for mobile */
-    }
+.hint-btn:hover {
+    background: rgba(240, 195, 90, 0.12);
+}
+
+.hint-text {
+    margin: 0;
+    padding: 10px 14px;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    background: rgba(240, 195, 90, 0.12);
+    font-style: italic;
+}
+
+/* --- 7. Reveal video --- */
+.reveal {
+    margin-top: 22px;
+}
+
+.reveal iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 12px;
+}
+
+.reveal a {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+/* --- 8. Snow --- */
+#snow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.flake {
+    position: absolute;
+    top: -10px;
+    border-radius: 50%;
+    background: #fff;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translate3d(var(--drift, 0), 105vh, 0); }
+}
+
+/* --- 9. Utilities --- */
+.hidden { display: none !important; }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* --- 10. Small screens & reduced motion --- */
+@media (max-width: 560px) {
+    .page { padding: 24px 14px 56px; }
+    .doors { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .quiz { padding: 18px; }
+    .guess-form { flex-direction: column; }
+    #submitGuess { padding: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #snow { display: none; }
+    .door, #submitGuess { transition: none; }
+    .door.today { animation: none; }
 }

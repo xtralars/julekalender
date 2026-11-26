@@ -1,196 +1,382 @@
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.5.2/firebase-app.js';
-import { getDatabase, ref, get } from 'https://www.gstatic.com/firebasejs/10.5.2/firebase-database.js';
-import { getStorage, getDownloadURL, ref as storageRef } from 'https://www.gstatic.com/firebasejs/10.5.2/firebase-storage.js';
+import confetti from 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/+esm';
 
-const firebaseConfig = {
-    apiKey: "AIzaSyDQ-BUlI7cl6aBT5VzE1furSpD7VqGs33c",
-    authDomain: "musikkjulekalender2.firebaseapp.com",
-    databaseURL: "https://musikkjulekalender2-default-rtdb.firebaseio.com",
-    projectId: "musikkjulekalender2",
-    storageBucket: "musikkjulekalender2.appspot.com",
-    messagingSenderId: "1004475736728",
-    appId: "1:1004475736728:web:b67098b5e004ce33e7e6ed"
-};
+// --- Settings ---
+const YEAR = 2026;
+const DATA_URL = `data/days-${YEAR}.json`; // built from content/ by build.py
+const TOTAL_DAYS = 24;
+const HINT1_AFTER = 5;   // wrong guesses before hint 1 is offered
+const HINT2_AFTER = 10;  // wrong guesses before hint 2 is offered
+const DOOR_COLORS = ['red', 'green', 'blue'];
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-const storage = getStorage(app);
+const $ = (id) => document.getElementById(id);
 
-// Variables
-let correctAnswer = ''; // Initialize the answer
-// let userPoints = 3; **remove userpoints**//
-let revealAnswerContent = null;
-let incorrectGuessCount = 0;
+// --- Dates ---
+// When testing locally, add ?dato=2026-12-05 to the URL to pretend it is that date.
+// Only works on localhost, so players can't use it to open future doors.
+function getNow() {
+    const isLocal = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+    const override = isLocal && new URLSearchParams(location.search).get('dato');
+    const m = override && override.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : new Date();
+}
 
-// Function to update the content for the current day
-async function updateContentForCurrentDay() {
-    // Current time is Tuesday, November 4, 2025 (4th day of the month)
-    const currentDate = new Date();
-    // Get the current day number (1-31)
-    const currentDay = currentDate.getDate();
+function getSeason(now) {
+    const month = now.getMonth();
+    const year = now.getFullYear();
+    if (month === 11) {
+        const date = now.getDate();
+        return { year, unlocked: Math.min(date, TOTAL_DAYS), today: date <= TOTAL_DAYS ? date : null };
+    }
+    if (month === 0) return { year: year - 1, unlocked: TOTAL_DAYS, today: null };
+    return { year, unlocked: 0, today: null };
+}
 
-    // Set the main header for the current day
-    document.getElementById("opgHead").textContent = `Luke ${currentDay}`;
+const now = getNow();
+const season = getSeason(now);
+
+// --- Progress (saved in this browser) ---
+const progressKey = `musikkjulekalender-${season.year}`;
+const progress = (() => {
+    try { return JSON.parse(localStorage.getItem(progressKey)) || {}; } catch { return {}; }
+})();
+
+function dayProgress(day) {
+    progress[day] ??= { solved: false, wrong: 0, hintsOpened: [false, false] };
+    return progress[day];
+}
+
+function saveProgress() {
+    try { localStorage.setItem(progressKey, JSON.stringify(progress)); } catch { /* private mode etc. */ }
+}
+
+// --- Answer checking ---
+// Ignores case, punctuation, accents and extra spaces: "Merry Xmas, Everybody!" == "merry xmas everybody"
+// Must match normalize() in build.py.
+function normalize(text) {
+    return String(text)
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .replace(/[^\p{L}\p{N}]+/gu, ' ')
+        .trim();
+}
+
+// Answers are never in the data as plain text. Each day has a random salt and,
+// per accepted answer, a fingerprint ("check") plus the encrypted answer/reveal ("data").
+// The guess is run through PBKDF2; if the first half matches a fingerprint, the
+// second half is the key that decrypts the payload. Must match build.py.
+const encoder = new TextEncoder();
+const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const sameBytes = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+
+async function deriveBits(guess, salt, iterations) {
+    const base = await crypto.subtle.importKey('raw', encoder.encode(guess), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations }, base, 512);
+    return new Uint8Array(bits);
+}
+
+async function decryptPayload(keyBytes, nonce, cipher) {
+    const key = await crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    const out = new Uint8Array(cipher.length);
+    for (let block = 0; block * 32 < cipher.length; block++) {
+        const counter = new Uint8Array(nonce.length + 4);
+        counter.set(nonce);
+        new DataView(counter.buffer).setUint32(nonce.length, block);
+        const stream = new Uint8Array(await crypto.subtle.sign('HMAC', key, counter));
+        for (let i = 0; i < 32 && block * 32 + i < cipher.length; i++) {
+            out[block * 32 + i] = cipher[block * 32 + i] ^ stream[i];
+        }
+    }
+    return JSON.parse(new TextDecoder().decode(out));
+}
+
+// Returns { answer, reveal } if the guess is right, otherwise null.
+async function tryGuess(dayData, guess, iterations) {
+    const salt = fromB64(dayData.salt);
+    const bits = await deriveBits(normalize(guess), salt, iterations);
+    const check = bits.slice(0, 32);
+    const entry = dayData.answers.find((a) => sameBytes(fromB64(a.check), check));
+    return entry ? decryptPayload(bits.slice(32), salt, fromB64(entry.data)) : null;
+}
+
+// --- Quiz data ---
+let quizDataPromise = null;
+function loadQuizData() {
+    quizDataPromise ??= fetch(DATA_URL, { cache: 'no-cache' }).then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+    });
+    return quizDataPromise;
+}
+
+// --- State ---
+let currentDay = null;
+let current = null; // today's public data for the open door
+let iterations = 0;
+let loadToken = 0;
+let checking = false;
+
+// --- Calendar grid ---
+function renderDoors() {
+    const list = $('doors');
+    list.innerHTML = '';
+    for (let day = 1; day <= TOTAL_DAYS; day++) {
+        const locked = day > season.unlocked;
+        const solved = !!progress[day]?.solved;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `door door--${DOOR_COLORS[(day + Math.floor((day - 1) / 6)) % 3]}`;
+        btn.classList.toggle('locked', locked);
+        btn.classList.toggle('solved', solved);
+        btn.classList.toggle('today', day === season.today);
+        btn.classList.toggle('active', day === currentDay);
+        btn.disabled = locked;
+        btn.setAttribute('aria-label', `Luke ${day}${locked ? ', låst' : solved ? ', løst' : ''}`);
+        if (day === currentDay) btn.setAttribute('aria-current', 'true');
+        btn.innerHTML = `<span class="door-num">${day}</span>${solved ? '<span class="door-star" aria-hidden="true">★</span>' : ''}`;
+        btn.addEventListener('click', () => openDay(day, { scroll: true }));
+
+        const li = document.createElement('li');
+        li.append(btn);
+        list.append(li);
+    }
+    renderStatus();
+}
+
+function renderStatus() {
+    const line = $('statusLine');
+    const solvedCount = Object.values(progress).filter((p) => p.solved).length;
+    if (season.unlocked === 0) {
+        const opens = new Date(season.year, 11, 1);
+        const days = Math.ceil((opens - now) / 86400000);
+        line.textContent = days > 1
+            ? `Kalenderen åpner 1. desember – om ${days} dager.`
+            : 'Kalenderen åpner i morgen!';
+    } else if (season.today) {
+        line.textContent = `Luke ${season.today} er åpen i dag. Du har løst ${solvedCount} av ${season.unlocked}.`;
+    } else {
+        line.textContent = `Alle lukene er åpne. Du har løst ${solvedCount} av ${TOTAL_DAYS}.`;
+    }
+}
+
+// --- Open a day ---
+async function openDay(day, { scroll = false } = {}) {
+    if (day > season.unlocked) return;
+    const token = ++loadToken;
+    currentDay = day;
+    current = null;
+    history.replaceState(null, '', `#luke-${day}`);
+    renderDoors();
+
+    $('quiz').classList.remove('hidden');
+    $('opgHead').textContent = `Luke ${day}`;
+    $('opgText').textContent = 'Laster …';
+    setMessage('');
+    $('guessInput').value = '';
+    const audio = $('song');
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.classList.add('hidden');
+    setFormEnabled(false);
+    renderHints();
+    renderReveal(null);
+    $('solvedBadge').classList.add('hidden');
+    if (scroll) $('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     try {
-        // Construct the Firebase path: e.g., days/day4
-        const dayRef = ref(db, `days/Day${currentDay}`);
-        const snapshot = await get(dayRef);
-        
-        if (snapshot.exists()) {
-            const dayData = snapshot.val();
-            
-            // **1. Set the correct answer and quiz text**
-            correctAnswer = dayData.correctAnswer; document.getElementById("opgText").textContent = dayData.quizText || "No quiz text available for today.";
-            
-            // **2. Set the hint texts** (using correct HTML IDs: hintText1, hintText2)
-            document.getElementById("hintText1").textContent = dayData.hints?.hint1 || "No Hint 1 available.";
-            document.getElementById("hintText2").textContent = dayData.hints?.hint2 || "No Hint 2 available.";
+        const data = await loadQuizData();
+        if (token !== loadToken) return;
+        iterations = data.iterations;
+        const dayData = data.days?.[day];
 
-            // **3. Set the audio source**
-            const audioFileRef = dayData.audioFileRef;
-            const audioElement = document.getElementById("song");
-            
-            if (audioFileRef) {
-                const fullStorageRef = storageRef(storage, audioFileRef);
-                const audioURL = await getDownloadURL(fullStorageRef);
-                
-                // Set the audio source and tell the element to reload
-                audioElement.src = audioURL;
-                audioElement.load(); 
-            } else {
-                console.error("Audio file reference not found for day", currentDay);
-            }
-
-            // **4. Handle reveal answer (if it's a video link)**
-            revealAnswerContent = dayData.revealAnswer;
-            // Note: We don't call revealAnswerToPage() here. It should only be called 
-            // after the user has successfully guessed or given up.
-            
-        } else {
-            document.getElementById("opgText").textContent = `No content found for day ${currentDay}.`;
-            console.warn(`Snapshot does not exist for day ${currentDay}`);
+        if (!dayData) {
+            $('opgText').textContent = 'Denne luka er ikke klar ennå. Kom tilbake litt senere!';
+            return;
         }
+
+        current = dayData;
+        $('opgText').textContent = dayData.quizText || '';
+        if (dayData.audio) {
+            audio.src = dayData.audio;
+            audio.classList.remove('hidden');
+        }
+        refreshQuiz({ showSolvedMessage: true });
     } catch (error) {
-        console.error("Error fetching daily content:", error);
-        document.getElementById("opgText").textContent = "Error loading today's content. Check console for details.";
+        if (token !== loadToken) return;
+        console.error('Error loading day', day, error);
+        $('opgText').textContent = 'Kunne ikke laste luka. Prøv å laste siden på nytt.';
     }
 }
 
-// Ensure you have a 'triggerConfetti' function defined or remove the call
-function triggerConfetti() {
-    console.log("Confetti triggered!"); // Placeholder for actual confetti logic
-    // You could implement a library like 'canvas-confetti' here
+function setFormEnabled(enabled) {
+    $('guessInput').disabled = !enabled;
+    $('submitGuess').disabled = !enabled;
 }
 
-function checkGuess(event) {
-    event.preventDefault();
-    const inputGuess = document.querySelector('#guessInput').value.trim().toLowerCase();
-    const message = document.querySelector('#message');
+// Sync hints, form, badge and reveal with saved progress for the current day
+function refreshQuiz({ showSolvedMessage = false } = {}) {
+    if (!current) return;
+    const p = dayProgress(currentDay);
 
-    if (!correctAnswer) {
-        message.textContent = 'Content is still loading. Please wait.';
+    setFormEnabled(!p.solved);
+    $('solvedBadge').classList.toggle('hidden', !p.solved);
+    renderHints();
+
+    if (p.solved && p.payload) {
+        renderReveal(p.payload.reveal);
+        if (showSolvedMessage) setMessage(`Du har løst denne! Svaret var «${p.payload.answer}».`, 'success');
+    }
+}
+
+function renderHints() {
+    const p = currentDay && current ? dayProgress(currentDay) : null;
+    [[1, HINT1_AFTER], [2, HINT2_AFTER]].forEach(([n, threshold], i) => {
+        const btn = $(`hintBtn${n}`);
+        const text = $(`hintText${n}`);
+        const hint = current?.hints?.[i];
+        const available = !!(p && hint && (p.wrong >= threshold || p.solved));
+        const opened = available && p.hintsOpened[i];
+        btn.classList.toggle('hidden', !available || opened);
+        text.classList.toggle('hidden', !opened);
+        text.textContent = opened ? `Hint ${n}: ${hint}` : '';
+    });
+}
+
+function openHint(index) {
+    if (!current) return;
+    dayProgress(currentDay).hintsOpened[index] = true;
+    saveProgress();
+    renderHints();
+}
+
+function setMessage(text, kind = '') {
+    const el = $('message');
+    el.textContent = text;
+    el.className = `message ${kind}`;
+}
+
+// --- Guessing ---
+async function checkGuess(event) {
+    event.preventDefault();
+    if (!current || checking) return;
+
+    const input = $('guessInput');
+    const guess = input.value.trim();
+    if (!guess) return;
+
+    const day = currentDay;
+    const dayData = current;
+    checking = true;
+    setFormEnabled(false);
+    setMessage('Sjekker …');
+
+    let payload = null;
+    try {
+        payload = await tryGuess(dayData, guess, iterations);
+    } catch (error) {
+        console.error('Error checking guess', error);
+        if (!window.crypto?.subtle) {
+            $('oldBrowser').classList.remove('hidden');
+            setMessage('Nettleseren din kan ikke sjekke svar. Se meldingen øverst.', 'error');
+        } else {
+            setMessage('Noe gikk galt. Prøv igjen.', 'error');
+        }
+        checking = false;
+        setFormEnabled(true);
         return;
     }
+    checking = false;
+    if (day !== currentDay) return; // user switched door while checking
 
-    if (inputGuess === correctAnswer.toLowerCase()) {
-        // --- CORRECT GUESS ---
-        message.textContent = 'Gratulerer! ' + correctAnswer + ' er riktig.';
-        triggerConfetti();
-        revealAnswerToPage();
-        
-        // Reset counter after correct answer
-        incorrectGuessCount = 0; 
-        
+    const p = dayProgress(day);
+    if (payload) {
+        p.solved = true;
+        p.payload = payload;
+        saveProgress();
+        setMessage(`Gratulerer! «${payload.answer}» er riktig! 🎉`, 'success');
+        celebrate();
+        refreshQuiz();
+        renderDoors();
     } else {
-        // --- INCORRECT GUESS ---
-        message.textContent = inputGuess + ' er feil. Prøv igjen.';
-        
-        // 1. Increment the counter
-        incorrectGuessCount++;
-
-        // 2. Check the counter against the thresholds
-        const hintBtn1 = document.getElementById("hintBtn1");
-        const hintBtn2 = document.getElementById("hintBtn2");
-        
-        // Reveal Hint 1 after 5 incorrect guesses
-        if (incorrectGuessCount === 5) {
-            hintBtn1.classList.remove('hidden');
-            message.textContent += ` Prøv et hint!`;
-        }
-
-        // Reveal Hint 2 after 10 incorrect guesses
-        if (incorrectGuessCount === 10) {
-            hintBtn2.classList.remove('hidden');
-            message.textContent += ` Prøv et annet hint!`;
-        }
+        p.wrong++;
+        saveProgress();
+        let text = `«${guess}» er feil. Prøv igjen!`;
+        if (p.wrong === HINT1_AFTER && dayData.hints?.[0]) text += ' Nå kan du ta et hint.';
+        if (p.wrong === HINT2_AFTER && dayData.hints?.[1]) text += ' Nå kan du ta et hint til.';
+        setMessage(text, 'error');
+        renderHints();
+        setFormEnabled(true);
+        input.value = '';
+        input.focus();
     }
-    document.querySelector('#guessInput').value = '';
 }
 
-function revealAnswerToPage() {
-    const videoContainer = document.getElementById("revealAnswer");
-    if (revealAnswerContent) {
-        // This is fine for embedding YouTube/Vimeo links
-        videoContainer.innerHTML = revealAnswerContent;
+// --- Reveal video ---
+function youtubeId(url) {
+    const m = String(url).match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);
+    return m ? m[1] : null;
+}
 
-        videoContainer.classList.remove('hidden'); // Ensure it's visible
+function renderReveal(link) {
+    const box = $('revealAnswer');
+    box.innerHTML = '';
+    if (!link) {
+        box.classList.add('hidden');
+        return;
+    }
+    const id = youtubeId(link);
+    if (id) {
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${id}`;
+        iframe.title = 'Musikkvideo';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        box.append(iframe);
     } else {
-        videoContainer.classList.add('hidden');
+        const a = document.createElement('a');
+        a.href = link;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'Hør låta her';
+        box.append(a);
+    }
+    box.classList.remove('hidden');
+}
+
+// --- Effects ---
+function celebrate() {
+    const colors = ['#f0c35a', '#c63a3a', '#2e7d5b', '#fbf3e4'];
+    const opts = { particleCount: 90, spread: 70, startVelocity: 45, colors, disableForReducedMotion: true };
+    confetti({ ...opts, angle: 60, origin: { x: 0, y: 0.7 } });
+    confetti({ ...opts, angle: 120, origin: { x: 1, y: 0.7 } });
+}
+
+function makeSnow(count = 45) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const container = $('snow');
+    for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'flake';
+        const size = 2 + Math.random() * 4;
+        flake.style.width = flake.style.height = `${size}px`;
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+        flake.style.animationDuration = `${9 + Math.random() * 12}s`;
+        flake.style.animationDelay = `${-Math.random() * 20}s`;
+        flake.style.setProperty('--drift', `${-30 + Math.random() * 60}px`);
+        container.append(flake);
     }
 }
 
-// Event listeners for guessing
-const guessButton = document.querySelector("#submitGuess");
-const guessInput = document.getElementById('guessInput');
-guessButton.addEventListener("click", checkGuess);
+// --- Start ---
+$('guessForm').addEventListener('submit', checkGuess);
+$('hintBtn1').addEventListener('click', () => openHint(0));
+$('hintBtn2').addEventListener('click', () => openHint(1));
 
-// Call the function to update content for the current day
-updateContentForCurrentDay();
+makeSnow();
+renderDoors();
 
-// Function to toggle hint visibility and replace the button
-function toggleHint(hintButtonId, hintTextId) {
-    const hintButton = document.getElementById(hintButtonId);
-    const hintText = document.getElementById(hintTextId);
-    
-    // Check if the hint text is currently hidden (meaning the button is still visible)
-    if (hintText.classList.contains('hidden')) {
-        
-        // 1. Reveal the hint text
-        hintText.classList.remove('hidden');
-        
-        // 2. Insert the hint text *before* the button
-        // This ensures the element is in the correct place in the parent container
-        hintButton.parentNode.insertBefore(hintText, hintButton);
-
-        // 3. Remove the button from the DOM
-        hintButton.parentNode.removeChild(hintButton);
-
-    } 
-    // We don't need an 'else' block, as the button is gone once the hint is used.
-}
-
-// Event Listeners for Hint Buttons (KEEP THESE)
-const hintBtn1 = document.getElementById("hintBtn1");
-const hintBtn2 = document.getElementById("hintBtn2");
-
-hintBtn1.addEventListener("click", () => {
-    toggleHint("hintBtn1", "hintText1");
-});
-
-hintBtn2.addEventListener("click", () => {
-    toggleHint("hintBtn2", "hintText2");
-});
-
-// Listen for key presses on the input field
-guessInput.addEventListener('keyup', function(event) {
-    // Check if the key pressed is the 'Enter' key (key code 13 or key name 'Enter')
-    if (event.key === 'Enter') {
-        // Prevent the default action (which might be a page reload if it were a form)
-        event.preventDefault(); 
-        
-        // Programmatically trigger a click on the submit button
-        document.getElementById('submitGuess').click();
-    }
-});
+const fromHash = Number((location.hash.match(/^#luke-(\d+)$/) || [])[1]);
+const startDay = fromHash >= 1 && fromHash <= season.unlocked ? fromHash : season.today;
+if (startDay) openDay(startDay);
