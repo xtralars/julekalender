@@ -2,8 +2,8 @@ import confetti from 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/+esm';
 
 // --- Settings ---
 const YEAR = 2026;
-const DATA_URL = `data/days-${YEAR}.json`;         // built from content/ by build.py
-const RELEASES_URL = `data/releases-${YEAR}.json`; // answer keys for past days, published daily by release.py
+const DATA_URL = `data/days-${YEAR}.json`;     // built from content/ by build.py
+const KEYS_URL = `data/releases-${YEAR}.json`; // day keys, published on GitHub by release.py
 const TOTAL_DAYS = 24;
 const HINT1_AFTER = 5;   // wrong guesses before hint 1 is offered
 const HINT2_AFTER = 10;  // wrong guesses before hint 2 is offered
@@ -60,20 +60,47 @@ function normalize(text) {
     return String(text)
         .toLowerCase()
         .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\p{M}/gu, '')
         .replace(/[^\p{L}\p{N}]+/gu, ' ')
         .trim();
 }
 
-// Answers are never in the data as plain text. Each day has a random salt and,
-// per accepted answer, a fingerprint ("check") plus the encrypted answer/reveal ("data").
-// The guess is run through PBKDF2; if the first half matches a fingerprint, the
-// second half is the key that decrypts the payload. Must match build.py.
-// The same payload is also encrypted under a per-day release key ("release"),
-// which release.py publishes once the day is over.
+// --- Crypto (must match build.py) ---
+// Everything about a day is locked with that day's "open" key, published when the door opens.
+// Inside, the answer is never stored as text: a guess is run through PBKDF2, and if the first half
+// matches a fingerprint ("check"), the second half decrypts the answer and video. The same
+// answer/video is also locked with the day's "fasit" key, published when the day is over.
 const encoder = new TextEncoder();
 const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const sameBytes = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+
+// XOR with an HMAC-SHA256 counter-mode keystream (encrypts and decrypts)
+async function xorStream(keyBytes, nonce, data) {
+    const key = await crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    const out = new Uint8Array(data.length);
+    const blocks = Math.ceil(data.length / 32);
+    const BATCH = 2048;
+    for (let start = 0; start < blocks; start += BATCH) {
+        const count = Math.min(BATCH, blocks - start);
+        const streams = await Promise.all(Array.from({ length: count }, (_, k) => {
+            const counter = new Uint8Array(nonce.length + 4);
+            counter.set(nonce);
+            new DataView(counter.buffer).setUint32(nonce.length, start + k);
+            return crypto.subtle.sign('HMAC', key, counter);
+        }));
+        streams.forEach((buffer, k) => {
+            const stream = new Uint8Array(buffer);
+            const offset = (start + k) * 32;
+            const end = Math.min(32, data.length - offset);
+            for (let i = 0; i < end; i++) out[offset + i] = data[offset + i] ^ stream[i];
+        });
+    }
+    return out;
+}
+
+async function decryptJson(keyBytes, nonce, cipher) {
+    return JSON.parse(new TextDecoder().decode(await xorStream(keyBytes, nonce, cipher)));
+}
 
 async function deriveBits(guess, salt, iterations) {
     const base = await crypto.subtle.importKey('raw', encoder.encode(guess), 'PBKDF2', false, ['deriveBits']);
@@ -81,35 +108,13 @@ async function deriveBits(guess, salt, iterations) {
     return new Uint8Array(bits);
 }
 
-async function decryptPayload(keyBytes, nonce, cipher) {
-    const key = await crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-    const out = new Uint8Array(cipher.length);
-    for (let block = 0; block * 32 < cipher.length; block++) {
-        const counter = new Uint8Array(nonce.length + 4);
-        counter.set(nonce);
-        new DataView(counter.buffer).setUint32(nonce.length, block);
-        const stream = new Uint8Array(await crypto.subtle.sign('HMAC', key, counter));
-        for (let i = 0; i < 32 && block * 32 + i < cipher.length; i++) {
-            out[block * 32 + i] = cipher[block * 32 + i] ^ stream[i];
-        }
-    }
-    return JSON.parse(new TextDecoder().decode(out));
-}
-
 // Returns { answer, reveal } if the guess is right, otherwise null.
-async function tryGuess(dayData, guess, iterations) {
+async function tryGuess(dayData, guess) {
     const salt = fromB64(dayData.salt);
     const bits = await deriveBits(normalize(guess), salt, iterations);
     const check = bits.slice(0, 32);
     const entry = dayData.answers.find((a) => sameBytes(fromB64(a.check), check));
-    return entry ? decryptPayload(bits.slice(32), salt, fromB64(entry.data)) : null;
-}
-
-// Returns { answer, reveal } for a finished day once its key is published, otherwise null.
-async function getFasit(day, dayData) {
-    const { keys = {} } = await loadReleases();
-    if (!keys[day] || !dayData.release) return null;
-    return decryptPayload(fromB64(keys[day]), fromB64(dayData.salt), fromB64(dayData.release));
+    return entry ? decryptJson(bits.slice(32), salt, fromB64(entry.data)) : null;
 }
 
 // --- Data files ---
@@ -122,21 +127,37 @@ function loadQuizData() {
     return quizDataPromise;
 }
 
-let releasesPromise = null;
-function loadReleases() {
-    releasesPromise ??= fetch(RELEASES_URL, { cache: 'no-cache' })
+// Fetched fresh every time a door opens, so new keys show up without reloading the page
+function loadKeys() {
+    return fetch(KEYS_URL, { cache: 'no-cache' })
         .then((res) => (res.ok ? res.json() : {}))
         .catch(() => ({}));
-    return releasesPromise;
+}
+
+const openedDays = {}; // day -> decrypted day data
+
+// Returns { status: 'ok' | 'missing' | 'waiting', data, openKey, fasitKey }
+async function getDay(day) {
+    const [quiz, keys] = await Promise.all([loadQuizData(), loadKeys()]);
+    iterations = quiz.iterations;
+    const entry = quiz.days?.[day];
+    if (!entry) return { status: 'missing' };
+    if (!keys.open?.[day]) return { status: 'waiting' };
+    const openKey = fromB64(keys.open[day]);
+    openedDays[day] ??= await decryptJson(openKey, fromB64(entry.nonce), fromB64(entry.locked));
+    const fasitKey = keys.fasit?.[day] ? fromB64(keys.fasit[day]) : null;
+    return { status: 'ok', data: openedDays[day], openKey, fasitKey };
 }
 
 // --- State ---
 let currentDay = null;
-let current = null;      // public data for the open door
-let currentFasit = null; // { answer, reveal } when showing a finished day's answer
+let current = null;      // decrypted data for the open door
+let currentKeys = null;  // { openKey, fasitKey }
+let currentFasit = null; // { answer, reveal } once «Vis fasit» is used
 let iterations = 0;
 let loadToken = 0;
 let checking = false;
+let audioUrl = null;
 
 // --- Calendar grid ---
 function renderDoors() {
@@ -184,8 +205,6 @@ function renderStatus() {
 }
 
 // --- Popup ---
-let openerDay = null;
-
 function showOverlay() {
     const overlay = $('quizOverlay');
     if (overlay.classList.contains('hidden')) {
@@ -199,17 +218,18 @@ function showOverlay() {
 function closeDay() {
     if (currentDay === null) return;
     loadToken++;
-    openerDay = currentDay;
+    const day = currentDay;
     currentDay = null;
     current = null;
+    currentKeys = null;
     currentFasit = null;
-    $('song').pause();
+    clearAudio();
     renderReveal(null); // stops a playing video
     $('quizOverlay').classList.add('hidden');
     document.body.classList.remove('modal-open');
     history.replaceState(null, '', location.pathname + location.search);
     renderDoors();
-    document.querySelector(`.door[data-day="${openerDay}"]`)?.focus();
+    document.querySelector(`.door[data-day="${day}"]`)?.focus();
 }
 
 function trapFocus(event) {
@@ -228,12 +248,37 @@ function trapFocus(event) {
     }
 }
 
+// --- Audio (stored encrypted; decrypted in the browser and played from memory) ---
+function clearAudio() {
+    const audio = $('song');
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+    audio.classList.add('hidden');
+    if (audioUrl) URL.revokeObjectURL(audioUrl);
+    audioUrl = null;
+}
+
+async function loadAudio(dayData, openKey, token) {
+    if (!dayData.audio) return;
+    const res = await fetch(dayData.audio);
+    if (!res.ok) throw new Error(`Audio HTTP ${res.status}`);
+    const cipher = new Uint8Array(await res.arrayBuffer());
+    const plain = await xorStream(openKey, fromB64(dayData.audioNonce), cipher);
+    if (token !== loadToken) return;
+    audioUrl = URL.createObjectURL(new Blob([plain], { type: 'audio/mp4' }));
+    const audio = $('song');
+    audio.src = audioUrl;
+    audio.classList.remove('hidden');
+}
+
 // --- Open a day ---
 async function openDay(day) {
     if (day > season.unlocked) return;
     const token = ++loadToken;
     currentDay = day;
     current = null;
+    currentKeys = null;
     currentFasit = null;
     history.replaceState(null, '', `#luke-${day}`);
     renderDoors();
@@ -242,11 +287,9 @@ async function openDay(day) {
     $('opgText').textContent = 'Laster …';
     setMessage('');
     $('guessInput').value = '';
-    $('guessForm').classList.remove('hidden');
-    const audio = $('song');
-    audio.pause();
-    audio.removeAttribute('src');
-    audio.classList.add('hidden');
+    $('guessForm').classList.add('hidden');
+    $('fasitBtn').classList.add('hidden');
+    clearAudio();
     setFormEnabled(false);
     renderHints();
     renderReveal(null);
@@ -254,37 +297,41 @@ async function openDay(day) {
     showOverlay();
 
     try {
-        const data = await loadQuizData();
+        const result = await getDay(day);
         if (token !== loadToken) return;
-        iterations = data.iterations;
-        const dayData = data.days?.[day];
 
-        if (!dayData) {
+        if (result.status === 'missing') {
             $('opgText').textContent = 'Denne luka er ikke klar ennå. Kom tilbake litt senere!';
-            $('guessForm').classList.add('hidden');
+            return;
+        }
+        if (result.status === 'waiting') {
+            $('opgText').textContent = 'Luka låses opp like over midnatt. Prøv igjen om noen minutter!';
             return;
         }
 
-        if (isPastDay(day) && !progress[day]?.solved) {
-            const fasit = await getFasit(day, dayData).catch((error) => {
-                console.error('Error decrypting fasit', error);
-                return null;
-            });
-            if (token !== loadToken) return;
-            currentFasit = fasit;
-        }
+        current = result.data;
+        currentKeys = { openKey: result.openKey, fasitKey: result.fasitKey };
+        $('opgText').textContent = current.quizText || '';
 
-        current = dayData;
-        $('opgText').textContent = dayData.quizText || '';
-        if (dayData.audio) {
-            audio.src = dayData.audio;
-            audio.classList.remove('hidden');
+        const p = progress[day];
+        if (p?.revealed && !p.solved && currentKeys.fasitKey) {
+            currentFasit = await decryptJson(currentKeys.fasitKey, fromB64(current.salt), fromB64(current.fasit));
+            if (token !== loadToken) return;
         }
         refreshQuiz({ showStatusMessage: true });
+
+        await loadAudio(current, currentKeys.openKey, token);
     } catch (error) {
         if (token !== loadToken) return;
         console.error('Error loading day', day, error);
-        $('opgText').textContent = 'Kunne ikke laste luka. Prøv å laste siden på nytt.';
+        if (!window.crypto?.subtle) {
+            $('oldBrowser').classList.remove('hidden');
+            $('opgText').textContent = 'Nettleseren din kan ikke åpne luka. Se meldingen øverst på siden.';
+        } else if (!current) {
+            $('opgText').textContent = 'Kunne ikke laste luka. Prøv å laste siden på nytt.';
+        } else {
+            setMessage('Kunne ikke laste lydfilen. Prøv å laste siden på nytt.', 'error');
+        }
     }
 }
 
@@ -293,26 +340,46 @@ function setFormEnabled(enabled) {
     $('submitGuess').disabled = !enabled;
 }
 
-// Sync form, hints, badge and reveal with saved progress for the current day
+// Sync form, buttons, hints, badge and reveal with saved progress for the current day
 function refreshQuiz({ showStatusMessage = false } = {}) {
     if (!current) return;
     const p = dayProgress(currentDay);
-    const fasit = !p.solved ? currentFasit : null;
-    const finished = p.solved || !!fasit;
+    const showingFasit = !p.solved && !!currentFasit;
+    const past = isPastDay(currentDay);
+    const canShowFasit = past && !p.solved && !showingFasit && !!currentKeys?.fasitKey;
 
-    $('guessForm').classList.toggle('hidden', !!fasit);
-    setFormEnabled(!finished);
+    $('guessForm').classList.toggle('hidden', showingFasit);
+    setFormEnabled(!p.solved && !showingFasit);
+    $('fasitBtn').classList.toggle('hidden', !canShowFasit);
     $('solvedBadge').classList.toggle('hidden', !p.solved);
     renderHints();
 
     if (p.solved && p.payload) {
         renderReveal(p.payload.reveal);
         if (showStatusMessage) setMessage(`Du har løst denne! Svaret var «${p.payload.answer}».`, 'success');
-    } else if (fasit) {
-        renderReveal(fasit.reveal);
-        if (showStatusMessage) setMessage(`Fasit: «${fasit.answer}»`, 'info');
-    } else if (isPastDay(currentDay) && showStatusMessage) {
-        setMessage('Fasiten for denne luka kommer like over midnatt – du kan fortsatt gjette!', 'info');
+    } else if (showingFasit) {
+        renderReveal(currentFasit.reveal);
+        if (showStatusMessage) setMessage(`Fasit: «${currentFasit.answer}»`, 'info');
+    } else if (past && showStatusMessage) {
+        setMessage(canShowFasit
+            ? 'Denne luka er over. Gjett i vei, eller se fasiten.'
+            : 'Fasiten for denne luka kommer like over midnatt – du kan fortsatt gjette!', 'info');
+    }
+}
+
+async function showFasit() {
+    if (!current || !currentKeys?.fasitKey) return;
+    const day = currentDay;
+    try {
+        const fasit = await decryptJson(currentKeys.fasitKey, fromB64(current.salt), fromB64(current.fasit));
+        if (day !== currentDay) return;
+        currentFasit = fasit;
+        dayProgress(day).revealed = true;
+        saveProgress();
+        refreshQuiz({ showStatusMessage: true });
+    } catch (error) {
+        console.error('Error showing fasit', error);
+        setMessage('Kunne ikke vise fasiten. Prøv igjen.', 'error');
     }
 }
 
@@ -361,7 +428,7 @@ async function checkGuess(event) {
 
     let payload = null;
     try {
-        payload = await tryGuess(dayData, guess, iterations);
+        payload = await tryGuess(dayData, guess);
     } catch (error) {
         console.error('Error checking guess', error);
         if (!window.crypto?.subtle) {
@@ -461,6 +528,7 @@ function makeSnow(count = 45) {
 $('guessForm').addEventListener('submit', checkGuess);
 $('hintBtn1').addEventListener('click', () => openHint(0));
 $('hintBtn2').addEventListener('click', () => openHint(1));
+$('fasitBtn').addEventListener('click', showFasit);
 $('closeQuiz').addEventListener('click', closeDay);
 $('quizOverlay').addEventListener('click', (event) => {
     if (event.target === event.currentTarget) closeDay(); // click on the dark background

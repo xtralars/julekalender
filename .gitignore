@@ -3,10 +3,8 @@
 # Private answers - never commit
 content/
 
-# Raw recordings dropped straight in lydfiler/ (often named after the answer).
-# Only the renamed files in lydfiler/2026/ (luke1.m4a ...) are published.
-/lydfiler/*
-!/lydfiler/2026/
+# Raw recordings - private. build.py publishes encrypted copies in data/lyd/
+/lydfiler/
 
 # Generated on GitHub every night by release.py - a local test copy must never be committed
 data/releases-*.json

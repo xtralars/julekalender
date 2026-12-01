@@ -2,28 +2,31 @@ xtralars.github.io/julekalender
 
 ## Slik legger du inn luker
 
-Alt ligger på GitHub Pages – ingen Firebase. Svarene publiseres aldri som tekst.
+Alt ligger på GitHub Pages – ingen Firebase. Ingenting om en luke (spørsmål, hint, lyd eller svar)
+kan leses før luka åpner.
 
-1. **Lydfil:** Legg opptaket i `lydfiler/2026/` som `lukeN.m4a` (f.eks. `luke5.m4a`).
-   Ikke bruk sangtittelen i filnavnet. (Filer rett i `lydfiler/` blir aldri lastet opp.)
+1. **Lydfil:** Legg opptaket i `lydfiler/2026/`, f.eks. `luke7.m4a`.
+   Hele `lydfiler/` er privat og blir aldri lastet opp – bare krypterte kopier publiseres.
 2. **Svar og tekst:** Fyll ut luka i `content/days-2026.json`.
    Denne fila er privat – den ligger bare på din maskin og blir aldri lastet opp (står i `.gitignore`).
-   Ta gjerne en backup av den et annet sted.
+   Ta gjerne en backup av den, `content/secret.key` og `lydfiler/` et annet sted.
+   - `audioFileRef` peker på lydfila, f.eks. `lydfiler/2026/luke7.m4a`.
    - `acceptedAnswers` er valgfri: andre svar som også godtas, f.eks. `["Monsen"]`.
    - `revealAnswer` er en vanlig YouTube-lenke.
-   - Hintene publiseres som vanlig tekst, så ikke skriv svaret i et hint.
-3. **Bygg:** Kjør `python3 build.py`. Det lager `data/days-2026.json`, der svaret
-   og videoen er kryptert med svaret selv som nøkkel.
-4. **Publiser:** Commit og push `data/days-2026.json` og nye lydfiler.
+3. **Bygg:** Kjør `python3 build.py`. Det lager `data/days-2026.json` og krypterte lydfiler i `data/lyd/`.
+4. **Publiser:** Commit og push `data/`.
 
-## Fasit for luker som er over
+## Nøkler som publiseres hver natt
 
-Hver natt litt over midnatt publiserer GitHub automatisk nøklene for lukene som er over
-(`release.py`, kjøres av `.github/workflows/pages.yml`). Da viser siden fasit og video for
-gårsdagens luker, mens dagens luke fortsatt må gjettes.
+Alt er låst med nøkler per dag. GitHub publiserer dem automatisk (`release.py`, kjøres av
+`.github/workflows/pages.yml`) ved hver push og litt over midnatt:
 
-Nøkkelen ligger i `content/secret.key` (lages av `build.py` første gang, ta backup!) og må
-også ligge på GitHub:
+- **Åpne-nøkkel** når luka åpner: låser opp spørsmål, hint og lyd.
+- **Fasit-nøkkel** når dagen er over: da får tidligere luker en «Vis fasit»-knapp.
+  Man kan fortsatt høre låta og gjette før man ser fasiten.
+
+Nøklene lages fra `content/secret.key` (lages av `build.py` første gang, ta backup!), som også må
+ligge på GitHub:
 
 1. GitHub → repoet → **Settings → Secrets and variables → Actions → New repository secret**
    - Name: `RELEASE_KEY`
@@ -44,5 +47,5 @@ python3 -m http.server 8000
 Åpne http://localhost:8000/?dato=2026-12-05 for å se siden som om det var 5. desember
 (`?dato=` virker bare lokalt, ikke på den publiserte siden).
 
-For å teste fasit for tidligere luker, kjør først `python3 release.py --dato 2026-12-05`.
+Kjør først `python3 release.py --dato 2026-12-05` for å lage nøklene lokalt – uten dem er lukene låst.
 Fila den lager blir aldri lastet opp (står i `.gitignore`).
