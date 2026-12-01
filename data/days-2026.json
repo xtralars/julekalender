@@ -8,14 +8,14 @@
     "Originalen kom i 1988, og en countryversjon ble en stor hit i 2023."
    ],
    "audio": "lydfiler/2026/luke1.m4a",
-   "salt": "VPIL0L5b2o3GDBsW5ASFaQ==",
+   "salt": "LkY12c/bq9mJFbUy1oYfTg==",
    "answers": [
     {
-     "check": "GPrG3F6wGex7lFoCzwzjoLCMkAw53EkvnZDL2isa/sg=",
-     "data": "nLXTnc5+6rvWXGO6Y5boiZaSRxtAY5hXo+s1BzQ44BDjiWKffQpIvKDvBjpXHn38apmpnvPutYJeh6B0wPy7e4FVwy5SwKkEmknB6+dOiw=="
+     "check": "caumjTZtFWIihXa+yRll/jd8nVgPw/TIz1AGR8E9LZc=",
+     "data": "CYDPhkWAsUsLcdL5zn8v9aJW2sn1lsKX5H0Tz47qnCj4/d2b6QcVOq+EsQMNbtVOkrAr4V0R45Nib59/XHF7Jmf86M1oqSMU6DO0BweyUQ=="
     }
    ],
-   "release": "fhHIAru1LG/gzBzDcow/6252y0WrClw9s9TItqLQpvHec9yk9haSYYCeSAR1jz9kv991NCH8gCdVzQZl11GqGXYJAIA1EAH6CHtCnxbVNQ=="
+   "release": "K2KhLWzTcszvkCs7LnMfLWlBAUyAbJuFzDXlFjXbfJg0OhLrs+CdJs5U6qT6ZzgkXLBgs4v7npanr1r38jWLCh55RJZYcmmxT00rmly5cA=="
   },
   "2": {
    "quizText": "Ikke en artist, men hvilken person har denne kjenningsmelodien?",
@@ -24,18 +24,18 @@
     "Han krysset Canada til fots, med kano og hundespann – en tur som tok over to år."
    ],
    "audio": "lydfiler/2026/luke2.m4a",
-   "salt": "gCq5MemCzsQNZxPasgUHng==",
+   "salt": "P2IRgV7Iymbv7SWRawN4oA==",
    "answers": [
     {
-     "check": "Y4921ZbVA8bFT0ACTci1PYFrZbSNnIu4jKsMGA15X+I=",
-     "data": "BBwsbJxwPf1fzEkExftdQRHQ7nly2bwJ8z+5FB+AHK0Dzgcbp9IG"
+     "check": "oaHUAyKjUfjSRLsN2zi8BuQWma6H1D3abqw6AhyJhaw=",
+     "data": "pitYD8L4GMg6ZJIeJEciVM5TJbK0rZpMjhPDaFTk89W6Gsh8eJO0"
     },
     {
-     "check": "CwEx6eiww/27mvllbRYXt1KMWdOB0SP1ksc7NKdGslk=",
-     "data": "AITBnznzNI1bhE/ivMi5GqmmEJfx3IYVE8noSI0EdMW0T23TrbIT"
+     "check": "60XMhrA1nHRDKVOqGA9IgRhOEKSgYnrCbxboVcWJ7wY=",
+     "data": "GT5YeTa3wO54htfFQcZLajmEZTAjC0U3ZhFK7SlsVs4tVHeSfRrL"
     }
    ],
-   "release": "iNLwK6orDWyN31YjqQbrCYkfr5oTbI04mYDdO9dCjnlH4zpa38ha"
+   "release": "Df1VjDCuArud7dW6AAWd8Z2RPXc7lNVdDdOVMImeY+iEvzbBr4Xi"
   },
   "3": {
    "quizText": "Hvilken sang?",
@@ -44,14 +44,14 @@
     "Chris Stapleton, 2015 (opprinnelig spilt inn av David Allan Coe)."
    ],
    "audio": "lydfiler/2026/luke3.m4a",
-   "salt": "F6Ko6E4eq6RZ1pr6o1cQVA==",
+   "salt": "z3ligOvfMR64XV/TIR5WCA==",
    "answers": [
     {
-     "check": "xOIO0ZZ0LVlJRPufHMRAlHuiUhIMEdlKwuRcysmYuEw=",
-     "data": "f7LQT321nuc+ti8SsJiDcPuTC41L9wQVkgK2RQSsQ6CoJ+I7E13ZPUKlCqiqvuEGjfMyfdWTDsgWPj1zBtKQUI+/LplxXhejfC0VtFixA70YcJzn9P5YSw=="
+     "check": "X8sYn1JxMBboDJEmLe8Q+Xw4tt4KoelS9SDu9uVUgfc=",
+     "data": "/bjdobFaezooG0mT/rIADlj9iYeVg/FgFQmXlfyu6LOUr6BOPwep1NagL/8tUSS+JZsXuDRWEYs3fYCc/fGuIez+4TmKLdCXuWHCXrFf24o6CF6t3Kbhgw=="
     }
    ],
-   "release": "4m0ef7+4gzyMdf5bcwREJzjIdFcrhnoEenMkx3pKiHxQAgDJMCykuZSYg91Fm7nPPHY8yNQAnjy37kLAuK+CmdPTnHmJECFKcMl5hvEZnNkXWzF3f1gXDw=="
+   "release": "4EdgKEnMBJ/a8L1M/BcJqXh3TUuHUH4eJgkaH9+i5ldLK3ZHv1OWu2C/hnrDD16NC85Y+Ws269PvsW4j6FVjN/R4Qx2YbIV8bSf6PymkLRryti0Z1+/GJQ=="
   },
   "4": {
    "quizText": "Drøm deg bort med denne godlåta",
@@ -60,14 +60,50 @@
     "Siste spor på Weezers debutalbum, «The Blue Album» (1994)."
    ],
    "audio": "lydfiler/2026/luke4.m4a",
-   "salt": "3DX8LR9DMCoWH9aF56mfhg==",
+   "salt": "18Bl/77p0CelGaE5d6K1eg==",
    "answers": [
     {
-     "check": "UER0nlCb2rOlZyAYaVtebEfiFYUmtUxGW02AhMYlu/M=",
-     "data": "KAqLOOkuDf8dPAe3KVDYEPhSq/qjgGN9QKyPIKw8opDv69xaDTUlez4gAw6EWRqI5VZOpP6ExpMPWuB7tXG1FqPWTb8GNwzvX/+O3bvvSzFhTiz9EA=="
+     "check": "M4Ns2+C2raI1IY++J2PgLke+4yB65sxxf+Jzv+A257o=",
+     "data": "peWP9vY17oQbdp1wIy+TZmZ0wfQEsALQ2DlYzG86Kv4tT7t83zyuNU6U5NJxeTD0GWiOvpAKd4BMwEJzh4jGRsKjqHG0D9NN3eqNJZcXHpecRfU/eA=="
     }
    ],
-   "release": "zbAnUU0WGd/gYYEizhc2mBiK/2oQGSigjeoO6lx6p6Tq4e+dzI0c/hgK65c8qh9TPTisy4u67aBD9rDcPgqRZV5JTdS6S/5TIchgnlXtJSCfzuTl5w=="
+   "release": "XsdB+Y4N1HPjUjjXOX+I4LFFGfL40kdBggFa+Ysij09d/JXwYRtL8OzTiKs7d5sDtHpyB/f7k0D7Ivj2ulTJD9ABj5WMCcl9wEw3R0wQqVhmqfeRyw=="
+  },
+  "5": {
+   "quizText": "Navn på låt?",
+   "hints": [
+    "Klassisk countrylåt fra 1956, utgitt på Sun Records.",
+    "Johnny Cash. Tittelen ble også navnet på filmen om livet hans (2005)."
+   ],
+   "audio": "lydfiler/2026/luke5.m4a",
+   "salt": "xa7U0D/DXsR8c/jbPJZhYQ==",
+   "answers": [
+    {
+     "check": "cIrowM7UyjWBSt4HLc8bpPo6g7JJ2CiYAjqesfqjil0=",
+     "data": "Bd8j8biCUfgYTYg4+lxCt0hXXD1H9KbHh4TQV6tCAIUOwEzfiIeiG4YhlPefoxmRA5STFjqLgNba8DvzPFjEH9Hwcn5cwjpFbQLc5eG9LcxRQYA/V3g="
+    },
+    {
+     "check": "AlD5h2wkaaGEtnuPR7CswEjVrmJzgLB+cGAXUbDTy0A=",
+     "data": "lEQB50WBzqsN96uQSICnbaXDdus2G9plfAPmqzg/63arloqRRHYqIkxsXGJI4BIid1Pc/jfOpzjbP2C/A9Ccn0/LflnbIehNL8F0L12x47MHogx2flk="
+    }
+   ],
+   "release": "dYHtfZ3vYKClGNX+ipQjkjA/fsp+UxOk4IXCJ9cJeV5ZNElQIJjtFOvOSAhc6lxLurjCKcx72qGmHHliRSRe3xa2i82HK2N3VjcnZXVPsgq+wRsXXZw="
+  },
+  "6": {
+   "quizText": "Hvilket band skal vi frem til her?",
+   "hints": [
+    "Amerikansk progmetal-band fra Los Angeles, kjent for lange og kompliserte låter.",
+    "Vokalisten heter Maynard James Keenan. Kjente album: «Lateralus» og «Fear Inoculum»."
+   ],
+   "audio": "lydfiler/2026/luke6.m4a",
+   "salt": "CDlQgoGj5+ZmiH+mJn1crQ==",
+   "answers": [
+    {
+     "check": "hAkFiS8AOfXHNghZjYigWqCakJf1SJcveFZTvEiU4ek=",
+     "data": "at9GHd62KWcYmZbukfe4q/qVLJcWLgpDCUbuL05xCH5i7TziOHOYqJcdXCeO5cfWkqqCASyZYIy2do5Esk4ymJAuIRI65X4qmyNn"
+    }
+   ],
+   "release": "ARIWNkFhG8hUR7ZxIftAJLI0t4Gs5UHn/AOaUVUFYPK++EkhDBRmXtrrIQNNtstByykttpVJbQxS4IZU/s2lSDkxBLfS1xUWp/6n"
   }
  }
 }
