@@ -305,7 +305,7 @@ async function openDay(day) {
             return;
         }
         if (result.status === 'waiting') {
-            $('opgText').textContent = 'Luka låses opp like over midnatt. Prøv igjen om noen minutter!';
+            $('opgText').textContent = 'Luka er ikke helt klar ennå. Prøv igjen om litt!';
             return;
         }
 
@@ -363,7 +363,7 @@ function refreshQuiz({ showStatusMessage = false } = {}) {
     } else if (past && showStatusMessage) {
         setMessage(canShowFasit
             ? 'Denne luka er over. Gjett i vei, eller se fasiten.'
-            : 'Fasiten for denne luka kommer like over midnatt – du kan fortsatt gjette!', 'info');
+            : 'Fasiten kommer snart – du kan fortsatt gjette!', 'info');
     }
 }
 
