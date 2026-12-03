@@ -100,7 +100,7 @@ def main():
     source = json.loads(SOURCE.read_text(encoding="utf-8"))
     master = load_or_create_master_key()
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
-    days, skipped, audio_files = {}, [], set()
+    days, skipped, missing_audio, audio_files = {}, [], [], set()
 
     for name, day in sorted(source.items(), key=lambda kv: int(kv[0].replace("Day", ""))):
         number = int(name.replace("Day", ""))
@@ -124,15 +124,14 @@ def main():
             check, key = derive(guess, salt)
             entries.append({"check": b64(check), "data": b64(encrypt(key, salt, payload))})
 
-        # The recording
-        audio_ref = ""
+        # The recording. A day without its recording is not published yet.
         source_audio = ROOT / day.get("audioFileRef", "")
-        if day.get("audioFileRef") and source_audio.is_file():
-            target = build_audio(master, number, source_audio)
-            audio_files.add(target.name)
-            audio_ref = target.relative_to(ROOT).as_posix()
-        else:
-            print(f"  ! Luke {number}: fant ikke lydfilen {day.get('audioFileRef')}")
+        if not day.get("audioFileRef") or not source_audio.is_file():
+            missing_audio.append(f"{number} ({day.get('audioFileRef') or 'audioFileRef mangler'})")
+            continue
+        target = build_audio(master, number, source_audio)
+        audio_files.add(target.name)
+        audio_ref = target.relative_to(ROOT).as_posix()
 
         hints = day.get("hints", {})
         days[str(number)] = {
@@ -156,6 +155,10 @@ def main():
     print(f"Skrev {OUTPUT.relative_to(ROOT)} med {len(days)} luker: {', '.join(days) or '-'}")
     if skipped:
         print(f"Hoppet over (svar mangler / TODO): {', '.join(skipped)}")
+    if missing_audio:
+        print("Venter på lydfil (ikke publisert ennå):")
+        for line in missing_audio:
+            print(f"  - Luke {line}")
 
 
 if __name__ == "__main__":
