@@ -2,28 +2,108 @@
  "iterations": 250000,
  "days": {
   "1": {
-   "nonce": "6cfRdEsZNSIaAkta+18FvA==",
-   "locked": "kkkwLcp7wrCp7F+JyOVcR/geSJKXv710wOXOqZosuYfZFCI7Zyij7QF/Nhd160qp4d+W54+pX5l17yWvcxbQDWYGxMthFoqwQdlVl++CAkejJleo4EVMovYh65NTwBLMa999z9/sFprJsgMTrlvWTv8IeAAp7nheVJR8nfwazz03Jws7Qf2sP69hkikhYbXOnkDjgRMgdajAcjA+GIYoSNAm2OE4zpMTO3mmjK22HiPBFRiww5qHBC8J0HDWtnKMkUtHl1o+VT8x0EMYcyhYXo6erdu306lYco2voafPnAQKum1ZJyRZAA4jtC02Q8aDb0Etv2PIBGwYVpXN5xtKEIhJEVxp5T/Ns4B+iP48f3wFevS3yNgcpKrbu08V+bmTPjjke5yewyyxUQhBu7RtwW54FT0O18ywrMLotmRzaJZfUywPWGUuGMb89cNsdWSDZtiSEBYDGduljO0u6VyLhiOFu0BR6FqsCxp+xEexwl+cF5Vs+AKTunHQY2dwguxEVPIabNN8XB8ORCWtto4KgqgdHKKHPtMNElRcoHbpmhaTCu4+1x9zIG7Ma5SqOJtwpIuNFYdtRMOpFAgTqPbAPp5mTTMsYz9U7tfyWF9gm1GAeIoXKmKakLESBFJvS+bn74RcK0jC1qr06cBc0/PgwzHKaLfLezCgJ8bCzgDJjn9ElalkCckgI39lUSwuB4avhQg7uv8lzW9QmYkXM5JfnMMpAnw3MLclMrULvUO76hEGTJ1usqhOE6ytMGahhm/YU4sVbNyBvjUJ1ZHEXG3I4NiYi6MIbnIH5IWXOyVt9M+g8jDc"
+   "quizText": "Vi starter årets julekalender fort",
+   "hints": [
+    "Tittelen handler om et kjøretøy.",
+    "Originalen kom i 1988, og en countryversjon ble en stor hit i 2023."
+   ],
+   "audio": "data/lyd/bf7e4ab011f5ef5585500c60.m4a",
+   "salt": "tiwpfxPumvgFFugNxVNRkw==",
+   "answers": [
+    {
+     "check": "fNxkmf5H1b6i6IwYitg0VoKeXa4OSrkpzr7uRfifutI=",
+     "data": "xJ+BU0QyhCRVgtoqpE56BXRMfJhpC/G0WY+lKXu0TBWWrRJK1zC1duzAyCR3oOq/Hl7bwt6WzFgHZbqy7Xdi8AMqi9aLfvboh6NjkvC0zA=="
+    }
+   ],
+   "fasit": "hP8b+ueLDQqilid3kPCvf+ymZk4om0QfD8R1ukXnGoKxIMrl1w+jKv8ERJMdXn5A/hs1ROjSIEaPZbSWwyAA5VwaY9PDu8djokzkuAyAQg=="
   },
   "2": {
-   "nonce": "lYPlt9N60uhgJ+JK1XEu3Q==",
-   "locked": "JKA+qz8Fl4/nMj3rq2bE+1pXAlB7lrTl8IlNmZqdsRGtPclN9Y1rLka6elp1pbCXa1PkFFGIFzEwROvjc5mD2llOXq6U21ma4tE8M2X+DEMQtN2X3f1BVXOEGxzl93o4W5uIO71G+dLq4+2U3eL9WmWpy8ryHNgfRfnfOy7ajpwV4hz5rstIfY4898eR3qBhHKf652rlcMS+LDqVcuFB41GoUXQbOOB0i+xPeMjRlg1JDE42eJAAD9Eskr9cFD2erQggmTEieru6oECI84khquTgJO4d+ECyMQIHd494SOUekAQ2/gDGOrFy6b6Ch0bf8E/Jjf01Bxy5+X/Fd1VAKccnzWw8qqP9N89omcyVNWnzRMk1nzN8FZKypAyPiT4b/1/nEx3oK/9N5i7j7MdqSlZVq92ls/ase2y0nzZcq5yB0WY2v6ZJhX5wsRE1+vG40lgpUch1LbHJ9mV/Kt0SfszNSPbyZbGgDwsALJw7Xx8WEj18wtT1pmX2j1YAaPGmaqW73E1JpNac62IZ6zuOql4lRM3idhJ5AjHqxAWcCugc/8n1aUXafc1mkCvLJm35yzSkdsJTFs0tRVfQnQrlub012KSNV7oRMdgcxSCAUY5dt2r8JenG35T3rqaqhykGxmILC/rV1iEFArCSXC+SoRDug8CWCHjeRf+9Jcjdyt1DMMhZGviF8FmljYQGCjKIUq8ACZFQx2hSJxf9LYSH+mFGdHrMc0hluok6N3HFfkgx7UTGDXsSdVi3owV/1WH+lwdaVmNnLaCOPgcW7CjXEG+sgNmkGFigtTzuALLuR9BPY8mDXZsrSOXZH4fWRriCzuq6vUXnkMBM8n8Nca85MwqWt6GZHvCtOhQzqbuZR2BccX4n+LQlFJy8CIJT9NJnu1z+plXRqImEFGAJ2ucfM8/3+Mf6vNpc+wMKNwkX5pPmkuabfCD169VEk7A+k2x4++k0nxduO/T1B+yzM/BwP2CIyYXlBKfqz4PmmJrmiUx0OyrVUNbVJf6Uvv5IIZE/ROY814UsoTxH5sVzDExi5QTeEM04aujae2XrOgZux6v/ZLOv6il3mvvacTQg9YAuULsUiXUlnjBOdDX2i14pWwlfAEcqCuOtnoHRP7UBytxfrWKd9w=="
+   "quizText": "Ikke en artist, men hvilken person har denne kjenningsmelodien?",
+   "hints": [
+    "Han er Norges mest kjente villmarksmann.",
+    "Han krysset Canada til fots, med kano og hundespann – en tur som tok over to år."
+   ],
+   "audio": "data/lyd/64b660cd4e68c8334334be44.m4a",
+   "salt": "Ioi+wDnoO8j2dKbSwEL0pA==",
+   "answers": [
+    {
+     "check": "7dnZvWtknpKI5AcPq1oo3TGbxTFqllAVE5hsO4qRIlE=",
+     "data": "YLTTi3PEo5NnkB4QIeKApoDI0gV3mP5Y8VHmCaGAlDQ3sirMPIONyBOz3CEsqfFbBuiSUQNXNT2DnckCotS5r8beV+ruXTvgLDty26uhi7o8Yw=="
+    },
+    {
+     "check": "2+rsWtMdNv2zhvI4rCY8071UsvfEzFrv9itvsj7qJWs=",
+     "data": "8jaWRry/Pl5W4G1RxHT90WRktnCf0OcNgAtRxdv4O/fnGmdjLqFZwfZm/O899Xc3AvHzcoeiCbAlnp481sbH6UG78inJqzcKV8wPt8q3UXEL9A=="
+    }
+   ],
+   "fasit": "RPVExXN3oU42g6CVKqTkiDhZWGGki1vI1ENyLtWXHaIuPLWqa5j3J7GJw0u7PmSGGkCbtfxkxu34ur3CKaR3D1oEwhk+tk0GG0IPoED1eXw5Ng=="
   },
   "3": {
-   "nonce": "KnzVAiruWfivs0TZuZVa9Q==",
-   "locked": "j/4KA3cLAxMZ4QvPkyJjfWHULeT4K6cOHSHfK5tVNNxJcJtUgVi4/Cy1PELD98NmXmEqHgg/uOZeKf5ATeUK5Jd+p1FKY6KXH5O6qFMFdvoMDTYcdAMZKphQLidQZl7AAeNqAg3N76GxfqLqbOmQ9Kfi8llXSZ1aW/0vHInNczQGERz42MGXcQ1LC2jh/yT3BYjLrg98DtB1/nfOQe6gdwPYIIvxTwXtXNZZpwLG+uXgivqSMBWAyAwquLFap8lBXQldQ5x6tmTx59vgKN+KjOEGc2N5snHgkRG0+wXkRe2SQ+L0/GyWFmcJgsBVAFe7SfpGvp4xpY5bqpSXzek3+cMj8DFoPRXtp7rcoAvhhkV5uQLfrjWK3+IKjXD5CeUT/Zq5DoSuYa0K61LYd43iaq76I4oYiejMmrTSLyxn7Vh9H07UoNz8L5oWw8b3h7+uThGHHRKZ7Z3CF4EVKzm46KrC7m0QS+42J6KGEqmioFdI9Wqj5qQX+85DIuSozK/Rj4HqtU9TpZqwoSEZ3vQaVZBJdfEtRPkKV+poNJdgkaOqYKo1t1G3tulLLsEqJ99E8nYp78GXHmWZQb0MhG8HWcWwU9PG1RBE2zb4UWGFQ7p9EbKCbHDnbyHVEE/iAgKOZOHsa9yxlpGvn8FLCvnS44AUz+Sjc0CkZ7iP7Ysn0dNfO80bThyvZcYaIq1S2aMYlDfOlVdMDhhlSUs9v2KFCNjM6fnSgJ8BMkuWRExjGT/7ZcuWAWG7Ylds13tqPLgOxCw6FladZcxnyYwgUAiJubMN1VKD48ebvtXl9DTwM1qjCleSxXfWmg=="
+   "quizText": "Hvilken sang?",
+   "hints": [
+    "Tittelen inneholder en type brennevin.",
+    "Chris Stapleton, 2015 (opprinnelig spilt inn av David Allan Coe)."
+   ],
+   "audio": "data/lyd/43be29982c7bcd4beba321fe.m4a",
+   "salt": "VsbyQIHQg8u4tENkO6QSlw==",
+   "answers": [
+    {
+     "check": "eAej87/TmRo2fwX85NupOiaeYa4B09Vh4qjdmf5KKrQ=",
+     "data": "Z3WaKq10FSq4PlhdO091u0d0eD9eQMfvji0sbic4tqlhCccdoTmfo3j5321IWqBEgvvkOc4a4K58VS07HW8Z4TWLIZlGkfA56J/4cDFmKGI7gmpleoVZdA=="
+    }
+   ],
+   "fasit": "0oWh2c5BDZIAvoLearxO8ZtS00RL8YhqZHnvS2B1zTRXx/8DlLIGb5fTWXJ2PkJCVa6gcu/n9w6Smt2RZPwPWPD7fOl6egQMfRRfUz9IzAiukp42gsVTDA=="
   },
   "4": {
-   "nonce": "+3nGauxgUrK/r7/vrypfVQ==",
-   "locked": "LmPhhbjHujffLDwjxWYY47ojImwi/MolNStWZ0jRZjQNx5yRTJpUQTKozxDekCJ9mtl2Qh8FPapY5OvMbf3KTn4pjrRc1W+GF62zNyIy/6QSDB6gd1bX3S7UNmFQXKHlIECUY5UFrVmMT6H79GsM7wangTVe9MhfcV4d2uYOZebiymCCY7ztaiwNF2V6d8T0x8TBZDncarQS1fE8ZxmH9krfMr1RRGE83yLaPfN/IxkiMhlaHGdm37Ko7kUUunt4L3MmajyDdyWmPNWaK3us4O0pRhDTJ+53Vp8LOZ05z42rKU+bkhvYg8KUWodc9YzrKM5lQmwLwhAuJrZMxa9d66f14tpJYEEjn3AhVLzHbAN9l+fXVWFLXBcgCLVrQxV56KtuQCxdD2xHnjtE0kHMO6feZwMaq76Q8q/VNEJRdXu9H6ERZg5owYyhCLgXFv3ecvIxmpp4BZfI6qGqTQNt0s9DBoUveQbX95LtW0wscFJAt6r7CvUWKfQd9QiDW29h+TI84uDUkBBpSY1UfHxehs6vtZiDxNBnK4k5Gqp8apV3T54IxIlc7nqGRIjG7Hc7pa9oWlIVQIy1wJS7+WA+fqsKqZXpnRPdUbID7WNs8+Vkydrep0pZeCMaucPQqKtwMctgn09ESU+QzYUhwyC7Vr/oNrvkGSruHxIXXbK1oo74ktprd4oUSOXeIuKgeYxTka0Gq9iNfG+vW9zfnjIwlB2ptjj+/1SREHLYJyeCoGIXR4zWfXj4IOwauiEbU1T3rhZfO4HWRwBXoTPbLHX/vpbWufIt8AolwqpFFfqAi5r/69SIqfsVDSHVXIn6EZqq7I84gz+FFxXaBwnoUvB4i5BdtQ=="
+   "quizText": "Drøm deg bort med denne godlåta",
+   "hints": [
+    "Amerikansk band fra 90-tallet, kjent for «Buddy Holly».",
+    "Siste spor på Weezers debutalbum, «The Blue Album» (1994)."
+   ],
+   "audio": "data/lyd/9fbfc65549e3b210b5c3011d.m4a",
+   "salt": "cuu2jCBgE9gsCw4vJ75aBA==",
+   "answers": [
+    {
+     "check": "snQBPAiANSlkIR0lEqy2OkYrpv7UqzmojNFxZWsD6d4=",
+     "data": "TRGqYvhpFK2KrPbIp/WFARiQBNzmZOwFxa1PQ5xJSJ9brOe8K6hj9s+us9geDPKkeeAjV7ey64HmCxO/8Xk/E2vLQqXSZzfNeD/VWKdKvJKwsB8e7g=="
+    }
+   ],
+   "fasit": "tLKJxsEjxEbxxaGYcwYrLaoZ/rVpglGw6nLnz7lPaxn+GtfekM2Aoz+Du0kWnzwR1zoAYylyasuLJVLP6evTsSX/Ds8mLXQDkGu412lSGoYa9YHiOg=="
   },
   "5": {
-   "nonce": "XQ6J5ykNeKP4NYNwPpz7DA==",
-   "locked": "HJbeN+JL2NQnChcsHHkzoU2Ggao1pSx8iZWDWA4dMzmRgbjYbDHamKTQot7U4zpnraBI1kGgxcL2W/gEU1Pj5ZD6eogcJnMi2WV61jOSV1ANmoxtBPLTjhWoMlBcqi6p8GAo4FmtCNb1zTkYuyZptD2Q/mAqP8hkhUTX/NAaETPkaOvzGZjupYxCJNgk42XlDFdauOUpUNNAOgRITmIsdhdEqpqWrvIbRMHj0JuJebQC8smm5xy57wrN+cayd/eX1z61yKFAHELgayXrcLhgDpqqguG6sk1rQ0xicg7McKhJ+1S+Tg7BZtVFGNsCXuESYKRsLZ1jcujPBE4fTy94NkGzhon2f8LGPj68XO0Vm7jff7wY7LFIapSotlTudfw4otDJ9wb6WN9VUXabcPjm4voD/uM3WE5U9zFXOAP8BmULNETkPwdM5CH2Mb5txs1FXyZfvKRw6Td0Zax5YS/ev44WJKamPBrcSnnVzLsHJdnNQPoDDS7KgoCCJp7C4dfgq1oHtTbI2L45kMbVQPF8ihNeZElsRcRkS+ty6ghWZ+XAlTwpll33z5t96PpseYXyM7JDmo7ikOxKx8OemPptm62SaYsQFLRIMXclkVjeBnJAovkXOxKZa6RIeWsgUQDj2LmKzXMP1Ya2J+w/sPj0swvGfE2O0yJrwhVDt2E3/rv0H4NUU/+tkM24Wvo68N1r/4Kr4j/X5BJWeB3M9jR1Jub1BOUDhI7686mVRCDRHbyE3TpmnKVjPoudTU3c8qjo21H0fHQujd1LGCBT4f30GUO4JNN/BPyR/I2SfriAFEVlspd6x/RHHXFTmtzwPT80qyxNtsKOvH3PNfmI0u6M79QAw9B7YlQMKinng+iRKznJ7lpQMh5bvR3pvz/wTui6FZQG0i2Wp5CS7uwtOvrDtnVcUBXGdRkYOL87vr5rsreqBQ1gPa121nXSNX8Dd5jFBz2cYh6I052UP3/CrkcC14JDAjQa0FmVaqOwyjp2tbQyvj7UGof3zb7ME9FBDd0EVmqCJ0HyvMvwgj8iwV0eRdAhtcPeViuPPI3Nm7M0pEIBJwAlIft4juOcne0ObByfs6s="
+   "quizText": "Navn på låt?",
+   "hints": [
+    "Klassisk countrylåt fra 1956, utgitt på Sun Records.",
+    "Johnny Cash. Tittelen ble også navnet på filmen om livet hans (2005)."
+   ],
+   "audio": "data/lyd/b711321cd64cc63eec6d8c7f.m4a",
+   "salt": "umAUlA6uM3KtZ8qnbEwMbA==",
+   "answers": [
+    {
+     "check": "EQou0neEQ0mTc/qtRfhdOc4+kM6OZYy6CUkbz1SyPpM=",
+     "data": "SN5ApymBg7z2mASyYJUFqoDlydk3AqMn437/J0z/syBmTThoHbbrGJu2mCohkLoQTpmK8/SSAgkp/1u1VIG/GbheJjVFAwhyccuyJ/tCMg29T6wVA4g="
+    },
+    {
+     "check": "LuH/B1RaiGd40NlhuR2E5CMKh21qLx0H7P/5zqSPvoQ=",
+     "data": "qW3TTYUipWPPnB7Vm6kIqCJaYPzqslWa3Z+aXEY1dqWTVTbA0b+kgEPFKxTmN0RQ2pH5ZaMB4iqlJdDV6Pks/0yY8gY2ek5X5WU6xq8Yjwu/VC+hesc="
+    }
+   ],
+   "fasit": "vva6qRWkVDK5FwjHhX1IdutX5pi2Tiq3EVLWSQ11+mhD14jERlm+fjsNhErqDO8PHPXFedRcfniO27TzbyeJRidCo+crXyNW/IRpuyIOXcA+F5iNkuY="
   },
   "6": {
-   "nonce": "w4svSRpXZhgGjw4suaen+A==",
-   "locked": "ILYGMaiLcy63z36OY75NOIxu9tkklBGFR/Kq0A2kuO6qEWgIxF+XFRzPZmZvkmYE0OdTWdC9a8kyj4u7A9YIftNc3EBsSlww708+3qZnnSsnMGeWrsvh4e2D0t9IaZ6hnyy70qruR8fbBArBphClOrjO2wZmjchUgGVHBd133hSDRYfCAjzlHJc8r4gFIVHGXtUQBw1INoKAbghIklocpaljTt6ySl2ne1t6GRz9OLjHYfAOgzCjsLP5p99sxo6EgUE9RY3QLv7yrAyLJTIsjznYsh22E8wXgbagioAjPxraXQ0l6gwbtcK8opQIpB+U0i8BPbfOxhxU8R5Ta0rqSNSEfB/7SqPS3S3xBSF3sthRqPV6Fa3ygH1lqvRPRjC1WhcEa5Q65TJMWNST7bkl7yJYenpJAfYy8RXZBBY8eSZ+FSHHEyGG6Q6vvH6CeIqSWoYPSBwpN2w5KFYYThvEQKVsIoUQJrM1GMEuYt/Pc2i0mHWeiYJgszKQrTPMBXct91L8w7ih9JhHNzbwOzmeBCMSLk6gRLPUdiigSIcCjgIzoLCQuEh3d+WhYKhkOKfjkGff5TD8J1w2bmJ58pBJJhGaQOWDVCnZLlBOTPMnRHRfWBzRfQ7ktbmfaMYrkclFJ3kcDID5xJ/F06/0/73ZP1OhVrcW9Ywtqfc/fPWc5Dped3UV2drXnDzPGjbi8ArbbKSFcj5T6JzLdiJFQRHWgMgt7tqxYSOtirziMqinBb4LjWXzPeCNb838mv1/plhX2LzGD2UQ2iuMCMDr/+mz39kCXp0ZoT2DlkvRgGM8bktqTkF3CnPCTenN9aU07HrE2i1oEytwsRC/dFM8lZKrp2kpUGFLUbH8bkiHywLJLdEz158UuJm0"
+   "quizText": "Hvilket band skal vi frem til her?",
+   "hints": [
+    "Amerikansk progmetal-band fra Los Angeles, kjent for lange og kompliserte låter.",
+    "Vokalisten heter Maynard James Keenan. Kjente album: «Lateralus» og «Fear Inoculum»."
+   ],
+   "audio": "data/lyd/12995aa354f2331ffca0b8de.m4a",
+   "salt": "MLIN+9+Uq772Enu4ILOOug==",
+   "answers": [
+    {
+     "check": "imqLbq5KvBedERtZOAc56vNLEHrgC/CL4FbFRdS3RTw=",
+     "data": "Rz6ed2+AJu/lC8Pg4DCRsx+X5h9N/E99L639OBmfL2zexGdvapDiuK9vhlO0PLAFLTD5nKB6unvCLLa29jVnu6Jc2qiq0X4vFuvu"
+    }
+   ],
+   "fasit": "Z4um2tGUsVl+kFs64XhuorrjYzVpuUhYu6mPoJoYuhZg6kMBSJu0g7VkfFD1Q7+04W6/Vcy+rTMbGPQSEQhEFq+6j4XuIRn3GA3U"
   }
  }
 }

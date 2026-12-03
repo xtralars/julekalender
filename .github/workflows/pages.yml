@@ -1,7 +1,7 @@
 # Publishes the site to GitHub Pages on every push. Also checks every 15 minutes
-# whether a new day key is due (door opens / answer released) and republishes only
-# then. GitHub's scheduled runs are often late or skipped, so one nightly run is
-# not reliable; frequent checks make sure a key goes out soon after midnight.
+# whether a new «Vis fasit» key is due and republishes only then. GitHub's
+# scheduled runs are often late or skipped; the doors themselves open at midnight
+# without it, only yesterday's answer may show up a bit later.
 # You can also start it by hand: Actions → Publiser siden → Run workflow.
 name: Publiser siden
 

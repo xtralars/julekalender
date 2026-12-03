@@ -1,14 +1,10 @@
 #!/usr/bin/env python3
-"""Publish the day keys for the doors that are open and the days that are over.
+"""Publish the answer keys («Vis fasit») for the days that are over.
 
 Runs automatically on GitHub (see .github/workflows/pages.yml) on every push
-and just after midnight, and writes data/releases-2026.json with:
-
-  open:  the key that unlocks question, hints and audio, for every day up to
-         and including today (Norwegian time)
-  fasit: the key that unlocks the answer and video, for every day before today
-
-Keys for future days are never published.
+and on a schedule, and writes data/releases-2026.json with the key that unlocks
+the answer and video for every day before today (Norwegian time). Today's and
+future days' keys are never published.
 
 The master key comes from the RELEASE_KEY environment variable (a GitHub
 secret) or, when run locally, from content/secret.key.
@@ -22,7 +18,7 @@ import json
 import os
 from zoneinfo import ZoneInfo
 
-from build import KEY_FILE, ROOT, YEAR, b64, fasit_key, open_key
+from build import KEY_FILE, ROOT, YEAR, b64, fasit_key
 
 TOTAL_DAYS = 24
 OUTPUT = ROOT / "data" / f"releases-{YEAR}.json"
@@ -44,18 +40,16 @@ def main():
 
     first = dt.date(YEAR, 12, 1)
     date_of = lambda d: first + dt.timedelta(days=d - 1)
-    opened = [d for d in range(1, TOTAL_DAYS + 1) if date_of(d) <= today]
-    finished = [d for d in opened if date_of(d) < today]
+    finished = [d for d in range(1, TOTAL_DAYS + 1) if date_of(d) < today]
 
     OUTPUT.parent.mkdir(exist_ok=True)
     OUTPUT.write_text(
         json.dumps({
-            "open": {str(d): b64(open_key(master, d)) for d in opened},
             "fasit": {str(d): b64(fasit_key(master, d)) for d in finished},
         }, indent=1) + "\n",
         encoding="utf-8",
     )
-    print(f"{today}: åpne luker: {len(opened)}, fasit publisert for {len(finished)}")
+    print(f"{today}: fasit publisert for {len(finished)} luker")
 
 
 if __name__ == "__main__":

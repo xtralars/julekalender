@@ -5,23 +5,20 @@
 
 Reads  content/days-2026.json   (private: plain-text answers, never committed)
        lydfiler/...              (private: the raw recordings, never committed)
-Writes data/days-2026.json      (public, but everything in it is locked)
-       data/lyd/*.bin            (public, encrypted recordings)
+Writes data/days-2026.json      (public: question, hints, audio path, locked answer)
+       data/lyd/*.m4a            (public: the recordings, under random-looking names)
 
-Three layers of locks, all derived from content/secret.key:
+The answer is never published as text:
 
-1. "open" key per day. Locks the question, hints, audio and everything below.
-   release.py publishes it when the door opens, so nobody can read or listen
-   to a future day. The recordings are encrypted with it too, under random-
-   looking file names.
-2. The answer itself. The correct answer (and any acceptedAnswers) is run
-   through PBKDF2-SHA256 with a random salt. The first half of the result is a
-   fingerprint so the page can recognise a correct guess; the second half is a
-   key that decrypts the nicely spelled answer and the reveal video.
-3. "fasit" key per day. The same answer/video is also locked with it.
+1. The answer itself is the key. The correct answer (and any acceptedAnswers)
+   is run through PBKDF2-SHA256 with a random salt. The first half of the
+   result is a fingerprint so the page can recognise a correct guess; the
+   second half is a key that decrypts the nicely spelled answer and the video.
+2. "fasit" key per day. The same answer/video is also locked with it.
    release.py publishes it when the day is over, so the page can offer a
    «Vis fasit» button for earlier days.
 
+Doors open at midnight by the browser's own clock; nothing waits for GitHub.
 secret.key is also stored as the RELEASE_KEY secret on GitHub.
 Must stay in sync with normalize() and xorStream() in script.js.
 """
@@ -74,10 +71,6 @@ def day_key(master, purpose, day):
     return hmac.new(master, f"musikkjulekalender-{YEAR}-{purpose}-{day}".encode(), hashlib.sha256).digest()
 
 
-def open_key(master, day):
-    return day_key(master, "open", day)
-
-
 def fasit_key(master, day):
     return day_key(master, "fasit", day)
 
@@ -94,17 +87,13 @@ def is_todo(value):
 
 
 def build_audio(master, number, source_path):
-    """Encrypt one recording into data/lyd/. Same input gives the same file, so git only
-    sees a change when the recording itself changes."""
-    key = open_key(master, number)
-    raw = source_path.read_bytes()
-    nonce = hmac.new(key, raw, hashlib.sha256).digest()[:16]
+    """Copy one recording into data/lyd/ under a name that doesn't reveal the day or song."""
     name = hmac.new(master, f"musikkjulekalender-{YEAR}-lydfil-{number}".encode(), hashlib.sha256).hexdigest()[:24]
-    target = AUDIO_DIR / f"{name}.bin"
-    encrypted = encrypt(key, nonce, raw)
-    if not target.exists() or target.read_bytes() != encrypted:
-        target.write_bytes(encrypted)
-    return target, nonce
+    target = AUDIO_DIR / f"{name}{source_path.suffix.lower()}"
+    raw = source_path.read_bytes()
+    if not target.exists() or target.read_bytes() != raw:
+        target.write_bytes(raw)
+    return target
 
 
 def main():
@@ -120,7 +109,7 @@ def main():
             skipped.append(str(number))
             continue
 
-        # Layer 2 + 3: the answer and video, unlocked by a correct guess or the fasit key
+        # The answer and video, unlocked by a correct guess or the fasit key
         accepted = [answer] + [a for a in day.get("acceptedAnswers", []) if not is_todo(a)]
         unique = list(dict.fromkeys(normalize(a) for a in accepted))
         reveal = day.get("revealAnswer", "")
@@ -136,36 +125,32 @@ def main():
             entries.append({"check": b64(check), "data": b64(encrypt(key, salt, payload))})
 
         # The recording
-        audio_ref, audio_nonce = "", ""
+        audio_ref = ""
         source_audio = ROOT / day.get("audioFileRef", "")
         if day.get("audioFileRef") and source_audio.is_file():
-            target, nonce = build_audio(master, number, source_audio)
+            target = build_audio(master, number, source_audio)
             audio_files.add(target.name)
-            audio_ref, audio_nonce = target.relative_to(ROOT).as_posix(), b64(nonce)
+            audio_ref = target.relative_to(ROOT).as_posix()
         else:
             print(f"  ! Luke {number}: fant ikke lydfilen {day.get('audioFileRef')}")
 
-        # Layer 1: everything about the day, unlocked when the door opens
         hints = day.get("hints", {})
-        inner = json.dumps({
+        days[str(number)] = {
             "quizText": day.get("quizText", ""),
             "hints": [h for h in (hints.get("hint1"), hints.get("hint2")) if not is_todo(h)],
             "audio": audio_ref,
-            "audioNonce": audio_nonce,
             "salt": b64(salt),
             "answers": entries,
             "fasit": b64(encrypt(fasit_key(master, number), salt, payload)),
-        }, ensure_ascii=False).encode("utf-8")
-        nonce = secrets.token_bytes(16)
-        days[str(number)] = {"nonce": b64(nonce), "locked": b64(encrypt(open_key(master, number), nonce, inner))}
+        }
 
-    # Remove encrypted recordings that no longer belong to any day
-    for old in AUDIO_DIR.glob("*.bin"):
+    # Remove recordings that no longer belong to any day
+    for old in AUDIO_DIR.iterdir():
         if old.name not in audio_files:
             old.unlink()
 
     OUTPUT.write_text(
-        json.dumps({"iterations": ITERATIONS, "days": days}, indent=1) + "\n",
+        json.dumps({"iterations": ITERATIONS, "days": days}, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
     print(f"Skrev {OUTPUT.relative_to(ROOT)} med {len(days)} luker: {', '.join(days) or '-'}")

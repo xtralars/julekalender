@@ -66,8 +66,7 @@ function normalize(text) {
 }
 
 // --- Crypto (must match build.py) ---
-// Everything about a day is locked with that day's "open" key, published when the door opens.
-// Inside, the answer is never stored as text: a guess is run through PBKDF2, and if the first half
+// The answer is never stored as text: a guess is run through PBKDF2, and if the first half
 // matches a fingerprint ("check"), the second half decrypts the answer and video. The same
 // answer/video is also locked with the day's "fasit" key, published when the day is over.
 const encoder = new TextEncoder();
@@ -134,30 +133,24 @@ function loadKeys() {
         .catch(() => ({}));
 }
 
-const openedDays = {}; // day -> decrypted day data
-
-// Returns { status: 'ok' | 'missing' | 'waiting', data, openKey, fasitKey }
+// Returns { status: 'ok' | 'missing', data, fasitKey }
 async function getDay(day) {
     const [quiz, keys] = await Promise.all([loadQuizData(), loadKeys()]);
     iterations = quiz.iterations;
-    const entry = quiz.days?.[day];
-    if (!entry) return { status: 'missing' };
-    if (!keys.open?.[day]) return { status: 'waiting' };
-    const openKey = fromB64(keys.open[day]);
-    openedDays[day] ??= await decryptJson(openKey, fromB64(entry.nonce), fromB64(entry.locked));
+    const data = quiz.days?.[day];
+    if (!data) return { status: 'missing' };
     const fasitKey = keys.fasit?.[day] ? fromB64(keys.fasit[day]) : null;
-    return { status: 'ok', data: openedDays[day], openKey, fasitKey };
+    return { status: 'ok', data, fasitKey };
 }
 
 // --- State ---
 let currentDay = null;
-let current = null;      // decrypted data for the open door
-let currentKeys = null;  // { openKey, fasitKey }
+let current = null;      // data for the open door
+let currentKeys = null;  // { fasitKey }
 let currentFasit = null; // { answer, reveal } once «Vis fasit» is used
 let iterations = 0;
 let loadToken = 0;
 let checking = false;
-let audioUrl = null;
 
 // --- Calendar grid ---
 function renderDoors() {
@@ -248,27 +241,19 @@ function trapFocus(event) {
     }
 }
 
-// --- Audio (stored encrypted; decrypted in the browser and played from memory) ---
+// --- Audio ---
 function clearAudio() {
     const audio = $('song');
     audio.pause();
     audio.removeAttribute('src');
     audio.load();
     audio.classList.add('hidden');
-    if (audioUrl) URL.revokeObjectURL(audioUrl);
-    audioUrl = null;
 }
 
-async function loadAudio(dayData, openKey, token) {
+function loadAudio(dayData) {
     if (!dayData.audio) return;
-    const res = await fetch(dayData.audio);
-    if (!res.ok) throw new Error(`Audio HTTP ${res.status}`);
-    const cipher = new Uint8Array(await res.arrayBuffer());
-    const plain = await xorStream(openKey, fromB64(dayData.audioNonce), cipher);
-    if (token !== loadToken) return;
-    audioUrl = URL.createObjectURL(new Blob([plain], { type: 'audio/mp4' }));
     const audio = $('song');
-    audio.src = audioUrl;
+    audio.src = dayData.audio;
     audio.classList.remove('hidden');
 }
 
@@ -304,13 +289,8 @@ async function openDay(day) {
             $('opgText').textContent = 'Denne luka er ikke klar ennå. Kom tilbake litt senere!';
             return;
         }
-        if (result.status === 'waiting') {
-            $('opgText').textContent = 'Luka er ikke helt klar ennå. Prøv igjen om litt!';
-            return;
-        }
-
         current = result.data;
-        currentKeys = { openKey: result.openKey, fasitKey: result.fasitKey };
+        currentKeys = { fasitKey: result.fasitKey };
         $('opgText').textContent = current.quizText || '';
 
         const p = progress[day];
@@ -318,9 +298,8 @@ async function openDay(day) {
             currentFasit = await decryptJson(currentKeys.fasitKey, fromB64(current.salt), fromB64(current.fasit));
             if (token !== loadToken) return;
         }
+        loadAudio(current);
         refreshQuiz({ showStatusMessage: true });
-
-        await loadAudio(current, currentKeys.openKey, token);
     } catch (error) {
         if (token !== loadToken) return;
         console.error('Error loading day', day, error);
