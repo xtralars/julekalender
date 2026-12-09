@@ -8,14 +8,14 @@
     "Originalen kom i 1988, og en countryversjon ble en stor hit i 2023."
    ],
    "audio": "data/lyd/bf7e4ab011f5ef5585500c60.m4a",
-   "salt": "MIXTqoDkPtuwaF6p6Sa5jg==",
+   "salt": "FFi0BpWJlXE0f2ZCd+9ORw==",
    "answers": [
     {
-     "check": "is84DxI5IVECr4P+aWh0s63LJqluloJnVvxpZisRqEk=",
-     "data": "HptEz63a44J6NA6fhQgNEm6DwCkKs6IRbRkNOLd9PhSanpa4zT0BK0XlbgL3EUoefSMOOARrJfzTYMI/8/LYMipIzTp4OZ+VaqqQMKFD+w=="
+     "check": "JNy9DYl2sWkiDc2n6I4TUKMxX9rhDC+KsGoOspNMZH8=",
+     "data": "tnUDxnVsqLVKbCjXWdg+I3PBzrxYRdKdPM996Qx6RBEDzK/8Vn/neafsTkzt+EvRqoYm0r/OWsLZTAs6jPhZUthzU28igdJgUWbcdsZNXw=="
     }
    ],
-   "fasit": "9cJriUPspR5XunIqhTLzn9SufFYxmdsasN7+x1WFvEW1j4JZ4bWMWF3R+TI3oiNuoKkm2H5C0gP1Er3U5Zh/spZ1bzM/RIjS84HVjzuj7g=="
+   "fasit": "BP+I0jnD9KVJDy0FAszLs61Z5aY40INRQynZU0DEAwQNDmvM8h5ZYjFdhFSENlGeI5cRuONTQlIHqqNTI8v5lxeom3rL8ImQIKFVQpTNFQ=="
   },
   "2": {
    "quizText": "Ikke en artist, men hvilken person har denne kjenningsmelodien?",
@@ -24,18 +24,18 @@
     "Han krysset Canada til fots, med kano og hundespann – en tur som tok over to år."
    ],
    "audio": "data/lyd/64b660cd4e68c8334334be44.m4a",
-   "salt": "vwLrfBr0JsXGEeBhPcpOlw==",
+   "salt": "tFL9pevebsTHUIKF3ub0Tg==",
    "answers": [
     {
-     "check": "LPSDrxe/phvyI2pLUmP92p9D4TV3CLdPbRkLMqojxaU=",
-     "data": "p6AULWnFtOXU6ga/76+9tDZjCwsHizlye3WiI+TzXp11/XcoGfY/SBGtfidvKlE7lySyTwB51SVWko6wyEcqirFb6LJChlNPCiGDtAEJwl5Vag=="
+     "check": "qy+mqzbDdBulrd6wZxAuaJgmrIQqaIpxGJoBI5lCO+o=",
+     "data": "nwFmFG76ol/xpJDSOYCrjVA52gvg6oAtTWsfIoogpSUogduRVNs6kG8gt07nQgbSSiRcS17JG8rsKlBQ+BEkJBIxDyNeIeJPbt7LVbqlm5kpfQ=="
     },
     {
-     "check": "hxlrcw7WaVzj5F3MlfkZJmZVIGi+YjGPmpQI0TpGVto=",
-     "data": "I/rd61I9epborOQNEjLpF8z75sjxGXr41Zl6FRtnnJs6eBSi7FfL1xvEmuyJnH5Ib12rlZAf7KZSa0len2GA3dQYfcA2ndssNIyKNxdEtku+DA=="
+     "check": "U/JGWfrhr8y5LuZ8GATRmy/hK+Ki2uT8jRcinNEb/MQ=",
+     "data": "co3VLor2eAi2ulaQATLPyszFt0ymLJsWC8YJWBuiGo+V5s3vKQn975oEGpCB+Uqi8Qsl/BgEGTuwD5HW/V/XcCDGD4bmrfrLf4mOjQK5xH9YGQ=="
     }
    ],
-   "fasit": "DAMl13y3uNXVDDUPptY7nStLm87QIK8KfJ2m81MPZP0iTdtbiM3XzkcU99i/5wx10n90SPUeNuLpfevgPIFN1hPVDE/kPU50O7mDk5lPGjQ9fQ=="
+   "fasit": "PiY20q9Q2sLE7bdIrw0uLbnQ9PNfJc3p1haBe8+RSoTLBdJxtxB8cWdEdIynAPBqRRH/c+LqDOMKzTrR4xQ2jh3gJatNI0xsyl2rZfPLTaDDGg=="
   },
   "3": {
    "quizText": "Hvilken sang?",
@@ -44,14 +44,14 @@
     "Chris Stapleton, 2015 (opprinnelig spilt inn av David Allan Coe)."
    ],
    "audio": "data/lyd/43be29982c7bcd4beba321fe.m4a",
-   "salt": "giK3Wps5xyq/4W42Sej7aw==",
+   "salt": "PrHwvwpe30Xvkxz89dhdOw==",
    "answers": [
     {
-     "check": "cJLohL84cAB8LUWaLbroGK/LBzpWeT8NbrJjUpUXfIo=",
-     "data": "Bwhr2c768frl6mal9v20HcYcWRQz5jTgpO35S/kWsVWAEibX1BhQFNK4bAOpKv1dwJagGz60O7bhNKRdPR/cL38fQySqwVyFHt7/BoTVK07mOjJuuGqaLg=="
+     "check": "3bgCYJz52So/l0Am6v5DiGwZFegd9jBJwlaC0YfYDzQ=",
+     "data": "KhmCSN3pZExg+jwBTjh/kAbIL3MTb42h5cfdtFHarVGLTOaxZnOnD4zoDKXmwoBw/DaSKjsE+O9Vpzf3oSZQXkyVVYcoB2i7LGUnWl1ILTteXxI5mXPfZg=="
     }
    ],
-   "fasit": "TnV7BQ2Z/D9tMs/CUABmoC0kknhnMXaFtO7Q+LqQg7jWL9c2HvwQbNoWvCAZydw8Y6zKGpltlvOA41A89AH6AS7obeJ/vOKD5bCc1gL+sHiJ8O/IuaizjA=="
+   "fasit": "42K6hJSJdsPqXoUJ9zaGfWxva5xRyWnXzuhxXMy7RG11E4R6NJym/TXQCaPLR25t3sWqXWoyd0CtlFA3Lt0/VKqi7ih6CTJwDiSydNpRFNYiyd+ZtpzGew=="
   },
   "4": {
    "quizText": "Drøm deg bort med denne godlåta",
@@ -60,14 +60,14 @@
     "Siste spor på Weezers debutalbum, «The Blue Album» (1994)."
    ],
    "audio": "data/lyd/9fbfc65549e3b210b5c3011d.m4a",
-   "salt": "Ty4IR4XrbS5xqG7Pe4ly0Q==",
+   "salt": "sPHOI2tYypEMHmBuyih8bg==",
    "answers": [
     {
-     "check": "fwqgJyf3GgQ+hEa3xZR54rxs5QqGhLoe+mF1vDXSqIY=",
-     "data": "j+W8H25l4uwi+ewGFuBWuo4OTsiH+jLnNcs7tsM80ODk41d8T7VnggH9M7+mIQ1F+OPH6oa4ts5jYmdI6vTrPtyWOLEMJQdYeVyGyMr66EgUqqT/Mw=="
+     "check": "7RPuBHOVWN/hZb4IWDTVvzoEPA08fEaFyKSg5hxU1Lc=",
+     "data": "qkREXxqImwbl2C3ayXe30Nli1jp82Udawgim2bQ0q10ecOei9jT30zU0iz33mgbpIvsScVtOPT6QSbbWu6PVSpEZQKYbZ/FJNx5vdP6wHG9kd8URnA=="
     }
    ],
-   "fasit": "CMe3/ELj1SqXc1CxtXDB42UEwRHkteLmxmS1UbjeHIWFtM4QLKiQ4yGdJLWVjVdPvMAzKaqcW1R0AT6aedFHGYGX84I7Cpao6EyP2GFWfVuBiWKrAA=="
+   "fasit": "LKUkhovYRFOWiHQ4S23ZFx+FAEJH/8JWOo9ZESJi3HNWLaDwh/uaarvj3nvCiz0cQqLqYUoV+x8NNbwaOP04godpcisTd57N32yjzDY0uRl0PkdwYg=="
   },
   "5": {
    "quizText": "Navn på låt?",
@@ -76,18 +76,18 @@
     "Johnny Cash. Tittelen ble også navnet på filmen om livet hans (2005)."
    ],
    "audio": "data/lyd/b711321cd64cc63eec6d8c7f.m4a",
-   "salt": "MayGU7+9cIY3mw5pUwYKvA==",
+   "salt": "8NxScKDXFAzMjpOs6/ul/g==",
    "answers": [
     {
-     "check": "934YVwPPRA4PbYUmRP7v3eQV/8TpJEfWmORz893XmGw=",
-     "data": "WXNAGtCx90Cn1mxDmneSTScz1Jjh1FalmW0Beh0NuPkvqGULY8gsjqFDplQIzouBj9XchSHMQR4jKW9PX6Ug8+6SebIZzFiSjsZkS+LiJRPQXqdxzhE="
+     "check": "XoODfvWAYnN3qTQO3BJnDz2fX9tLvOvaTEIuWTLlY+U=",
+     "data": "PVmHo/JE5x1mFKsftTjYAqRGQIQ9msx5R/ZuHaavjTYGWFKDgxCQrlX3/Y2s8GS+dECtW+IhzUhuzye1vHH5OXcl1gKAS3r1+14khmYs3BsxFhYupYU="
     },
     {
-     "check": "9oHyCHminpD98m2o9NuoS2mlQZdKgHyvDheGFkZ7ng0=",
-     "data": "XCsLBW/tX7pcZa1K0XmHHoS0wrIWyaXkCmviTgacvcrHGepnb/kedl1RJVgk6zT/7wCh1iVK496W+nT4IEazmZV/qEFgKvkYq1qmk8QhLA6l0m6J8nI="
+     "check": "lrlxHNAJvvbH6NbHoew6LCGPXY6wPGulGqTez/K7K78=",
+     "data": "gNF53EU27xtPQQliPqRQ8HGCjL5X8RWI+nI60VfXJyN3C49c9SzauK9lSuhStS864bkhsf0ITMCIJtN9yssKfaqIeBBa/2ik8dEy5YKwEzZlwoe3Was="
     }
    ],
-   "fasit": "HE+poeV61BUWflGLoLIX5HVmPwS4Wey7TCX6llODxky8fIGh06Xeoe9rKA9TkyeuZ0Dyw0Z3G8/Je1xmBJBdic74DG1z/vsFSKKE4000vrDxsJt/8ro="
+   "fasit": "CaqRRO7dO67vPKJ5sh3Es41q8x57hNgaJjk6AUFCKXkHemYMln4FgDZvMv8dtpeVZs40/c389J9vSRc1WPir7cPm84GpjJVLzBTX9+YC6mHwuEQ8DW0="
   },
   "6": {
    "quizText": "Hvilket band skal vi frem til her?",
@@ -96,14 +96,14 @@
     "Vokalisten heter Maynard James Keenan. Kjente album: «Lateralus» og «Fear Inoculum»."
    ],
    "audio": "data/lyd/12995aa354f2331ffca0b8de.m4a",
-   "salt": "dXcEsfofM1wjR2N9vnnFJw==",
+   "salt": "qg+Rhw747XR5S0vHvi9blw==",
    "answers": [
     {
-     "check": "xHJ0R1jpU7oMWcc3Qj1qps8NCrkzqPVe4Ti1QSpMGx8=",
-     "data": "CdiT56EdArxZ+39VJJKe16c1qH1pxhw0F1Dne11HbqyLsFOFFOIfm7vGhw8QGzGMIh5asrDMn4/gVUKMAY4KWtQjzwFRjtoigGJW"
+     "check": "o2LfweJTB/xgs1Dr+FI/ae9zkbDGddHrMWzxkm9dKBQ=",
+     "data": "qtKo4KXzCzbrF/iVBzt9f3dbOBGTGCnDbyrnte/CgQarXgd2VQhH0Yv2KCqUQezqb0XUT32yddaYsnDMJ7xAEP3Fjgp86yDn9qGj"
     }
    ],
-   "fasit": "L56yPVKuXZJrIx7xmx7v60MQIOloCStV7aD9zXZPc+hHxR3aqiIEPkm41MoYo8M9N2FDSwIO5pyfzszy/pzA+qc0enAYGQJZlL+W"
+   "fasit": "lzf4ylr2dtymXT2Me9EmqzSKoNxpwI80O4zaPW2qopEFkVE4al2fZUoyRTVctfEQ20zv6zQOfDCDpVEtDoo0lRc+heendADQvvll"
   },
   "7": {
    "quizText": "En stilig låt fra hvilket band?",
@@ -112,14 +112,14 @@
     "Bandnavnet er hentet fra William S. Burroughs' roman «Naked Lunch»."
    ],
    "audio": "data/lyd/e5a98e57f2280cb2028fbb86.mp3",
-   "salt": "y19L+VF+1Cp/8y8267hcog==",
+   "salt": "mx7xtsaw6bElOddxDY3cfg==",
    "answers": [
     {
-     "check": "i0G5RcYya4cuBBxevRUpHMefcFjOHDtrURJOTJO9BQg=",
-     "data": "iBUW5Bv8KqiOSYUF/YRVCR/edIC9CFoUdbbfX6EVf3izfHIwV+tpJ/vs24D1OylEM/AKePKl23vOcmqnTA54bxMutwfBoYab2ugw9tJHru1P"
+     "check": "AGb1xEQ078gd5fle0+QWmcUfayLHKKTMX1D6gkFCNpA=",
+     "data": "/0KmPoA3+D/KkaLhJX56gqOGgDmQ0Q91XPsTtClDQhHkcLYV4OIry/0fgC+Hkyr35YkBLAVRG+c8AzxVxMvtJx4hfHVGA6BNXPvXP+9MJNq9"
     }
    ],
-   "fasit": "cWRIBxMdVn7QEWJggmcZP+cqVxZGhELeR5VAbJGOJrGsV3z6kojxX9ykkpXauIKsUuXUuZM7lxeAWCevd07ys1bbZ8V4jpmTZVvtRu9kH5tK"
+   "fasit": "Z+upy29KQMcPw1iOwtfKozhxQC6uUpJwOyQvR6KOInLGIs4FyMBwvNr0TL2rbygw0dPEfegPBMSaiPMI7Sw0xtBGIAHI+pm6KGCqpG0DnA5/"
   },
   "8": {
    "quizText": "Hvilken tv-serie var dette introen til?",
@@ -128,18 +128,18 @@
     "Navnet er et uttrykk som betyr at du får gjøre akkurat som du vil."
    ],
    "audio": "data/lyd/04e2d96df091b564410b977b.mp3",
-   "salt": "sy2IO2HY71DX3lSYV6aSdg==",
+   "salt": "4sw4Qw7LdHIi8NryIMAT7w==",
    "answers": [
     {
-     "check": "impoCA2r0ta+AxCS3aj5uuqsXhX3G4Nulkw3ovqIT6M=",
-     "data": "jDwmI7uz5/VgL+S4uAqJcRrp9PPpVkh9BrLefhVomTkpvlveV69ejj4R0G2JpdzRTP5cBL/fHcl2sHC4zd3pQVQyDWVUeL5sbVZvbGgM2+6R"
+     "check": "AM5Ho4xuQG/ndCaa1ZkbdzoYXP1r1raH/O1/vMZJXZ4=",
+     "data": "X6KCUStZbq5bCLIqe1WkLuXt3C/wDQ4gzglowIk3PDziajGvfjHmzG2zBZBQ0dmVsYssS6XnzqrKNwnVQTOAF02W43AIi4JCw3Xrg7qpfNnd"
     },
     {
-     "check": "NPBbRS00YaMGhQNfvAYZ/YiU0mp8h71/qYM/TfUAV0I=",
-     "data": "n2Ll6YR0LLahLPYBpXZ5/Dwi7M6YiGc4B4Kg4S3/SKfIWjWRrZyh8/gF6V+sjYsBQubIyOr5St65PRfiaesoLDFFvRfxf7DkWhWL1ZW8Ox3r"
+     "check": "ASDWBcvq3P7YxZUR3gUjhF/pBRCijB5/tKTlzJSt4W8=",
+     "data": "T4vNp4Mf4nzaw+ZP5pqWeZsLX1/9bYkxGLNqboC4cyJciOR2zoAEu/toowE4NPXdL8CfmNllTFPZTXZe46NYKxf3T8jx5cZDK26TPEzBLzDc"
     }
    ],
-   "fasit": "r2RUE3jdHqheWNFMhvXARfRj2tjZm9vXNh/hp0OY9OUREqGnfhUHk002gL3j5hJfiakWKlfcPjSmdRtvnF4lZi/FTh+AMr6nvV/w/cLVfQUA"
+   "fasit": "70VAy86cQ95+nxjvamdWD/VQDOOp4DHEwGrVCois9u58TST5fRTV9pZbFfYwr+saNc5l5pnArGkTYuBe9BLrmuIjC61DbgSH38ze/moID5kG"
   },
   "9": {
    "quizText": "En TV-intro i dag også! Hvilket realityprogram var dette introen til?",
@@ -148,18 +148,18 @@
     "Unge deltakere drev et utested og måtte leve av inntektene."
    ],
    "audio": "data/lyd/baaacab8269ba92276a506bd.mp3",
-   "salt": "e7nfRjeWEFHOZu7wUjb9yg==",
+   "salt": "qz2nkDdwa15Fxp5jcorznQ==",
    "answers": [
     {
-     "check": "LfKFTRuLF7J840MTjHmB5rMvpbVX9GxRqa0r+6YsuX0=",
-     "data": "T74CxnKPVGYc4XMJFcOLxgPedVs0uC19fpYsVS3DA5RDC8QEjX+2AtOUW2+77rDrEB4v2IG1FwJPOzeaOY+87plS37+BB9hB5rSFGg=="
+     "check": "zIXo+fB9sdaEm7sLmWXPzkHq+EDwgZrobpeMlZr4SIU=",
+     "data": "B/YnrEZAPX1CCim1mircMd6WZukPTmMjzzYfZobYko2/2LNB7KiPxgzD3bHn9dpMEDu5PxdvOx3pWwEWWSkNk7UAexkXIKeKyEwvtA=="
     },
     {
-     "check": "dw4BVadaQ6Ht86543JIqrTTYx5O2YayViZYnoe6Gza4=",
-     "data": "L5tgJE2qUACLIdZqEhnCw9Rnwe4dprqxMKWc007DGmPK4jCAq5gGYk1pbXHR+qx1QwUonqm1QPiZv/aDgMkfVZsVhNhiOIg8xjsoMg=="
+     "check": "7/tnlyennNiWSlb9U/jhsZva9zBVXV/vP5gndKpbt3A=",
+     "data": "TYwp8RDpF99j/0kcAzDbqTuWMwJi2R6zVRe4UWgKn9fVCbkbG5xdlaLA4MnKOQ7sei4ZCeXJauEgwxIVC+uA9mhhL37090Xk3I7R+g=="
     }
    ],
-   "fasit": "xXDRsNh2Hxmtv9R14EsvAP8OE5OMBgRl55OD0JXyZ12zPkR8RaxUjAMJDBPkz4fwKoEEZueaXeNrBF19XCDOrTRgOZ5QUbSkTijSAA=="
+   "fasit": "8faQhCao7M/0DdvuAjKIHNBlbrcRhMXE78ZKNapyezwc0OiOCNidIkddytJMhYdpQcLiiR8B39Y65kE3f25wM/G7CFii72z/5aOpAA=="
   },
   "10": {
    "quizText": "Et kongelig bassriff – hvilket band?",
@@ -168,14 +168,14 @@
     "Bandet står bak «Bohemian Rhapsody» og «We Will Rock You»."
    ],
    "audio": "data/lyd/c142fe64cad51139eb944bff.m4a",
-   "salt": "MCg/wijLrX8lrA6nsfOBWQ==",
+   "salt": "1epNsLr0lBwJT6g4m4dDFw==",
    "answers": [
     {
-     "check": "NREwCc2sObfs7wIyKWudW7vppoOtHTjWHOrqkzoSY8A=",
-     "data": "930EmLMhkIuVvKO8UJGuEfc6IDnFc613dmZLE7lD3f/jr0hR6E8bWXfsCb6GGQ21KVwGSAd/Cnh5tt00WPzs+d8m7Vz9W/OOMiWGUA=="
+     "check": "MXu/leEC24t2yUCkQ/WQjLBnWdMumJ5ESqaR3nwLH7s=",
+     "data": "q0/0UkjUdllw14Ve9GgJl1lQVLaXXyGo9EOC3GKe+2Sn3O+j+y40pXliNQXVc5l7apCvyOoxx28KffYGRBJpLJU6sg9fRPx9nEyEvA=="
     }
    ],
-   "fasit": "56BtyLX9eUOFKazS9mTNzpkxSa7rd7JBCij92BNRqtJc95D+1K8+TFbapQhWe47fixAeT85gEKvJw9CtxLnKfWQCepc3ZNcj+YBDUw=="
+   "fasit": "7Z5StccPcuKOFUHRjAfkFJXEoPwf9tyIaoCIcbpwKznz4HwYfo90QY41PQNjuZvXp37f5yah+YM7ksDrL7ehZUcE8xBPEjN/C8xqIg=="
   },
   "11": {
    "quizText": "Hun er ikke kjæresten min – hvilken låt?",
@@ -184,18 +184,58 @@
     "Det var til denne låta artisten viste moonwalken for første gang på TV (1983)."
    ],
    "audio": "data/lyd/9e44f697c0568dc42fd779e2.m4a",
-   "salt": "Dy36GNPBG5oK0s/ZFcNBdQ==",
+   "salt": "zt/7/TJ84xERmxesCUUBSQ==",
    "answers": [
     {
-     "check": "gLhoKLXxHFVUrskvG1RsGuKbWSjoe6OYDMC0CfYX2B8=",
-     "data": "47VVTPPiI7WRRJKUPQFZFGRZiPCKNYQBaGq9g/ImQds9Rzne2B2hy28wE/wX+uv1eP5pNDN9GGb6pTXceblHTT/z4cSpGoySOPWdHXod++F0Yg=="
+     "check": "HFKQY0Fd2oIyJGmF540WsAnTxfoxVFFFcgx0ZsTWLiQ=",
+     "data": "aI2en6iKSpzL3jSaf2rmdtHk4XOEBFMMKMo/loZzihV6LmFy12VLySTwRu1w2qhgMk2jxYz73SwDagBzZRg+GWKeXUX3Fs8x7bHCmICItVcVBw=="
     },
     {
-     "check": "W4qFjfWJPLZv3dEUPso0H7lDpjD9N9PpNQWOjdeJnKM=",
-     "data": "Crkc6+pBrcCVIb/OH2QA7Ys2aN1VhIkGRY8OuvkJwCT5c8tdKdt27B0Ncka/sJ90Bq8rX3tAJ5XfhvQaGodS4GbhQbc0+cFRlv8ksJvhTaf9cQ=="
+     "check": "QFbyrdmXbiPPKXK9SY0Afn/agwRa77YbQVTjQ33aGfQ=",
+     "data": "EOfdrAOan+BfAVZCNyGNZ77UmeP/otlhTkqRakc2dFQnXqb14SWbH+Ad3fQzNwEdiJRMwKDPJug+wZRcSjqoccbpzHO4DPq+gIMyFQvLICrh1Q=="
     }
    ],
-   "fasit": "pmnD0v8gVKzdzp1OZvDUCTfVVCYB24+zBex1+PODKbLswq/rzfCgZFXmYVdvhva5Xb4TOxRK6fPLwL2EUz6YLzvc6zu7qLu+iNU4uv2vgBVNcQ=="
+   "fasit": "quAafS8dv/C6wN63PxB33Omt15rJ4/qlNvxjol0PM30jLONijXR3PUo53hXZZXeT3zLliZbQRIwsqwF9layf7TS/6QTIO5ZezytIJZrLEzGQvA=="
+  },
+  "12": {
+   "quizText": "Hvilken julelåt prøver mange å unngå hele desember?",
+   "hints": [
+    "Britisk popduo fra 80-tallet, med George Michael.",
+    "Det finnes en konkurranse om å unngå denne låta fra 1. til 24. desember."
+   ],
+   "audio": "data/lyd/c9c15e404e0701fc92d8b11e.mp3",
+   "salt": "cakI+Wa/lLA8i7TRSfaWSA==",
+   "answers": [
+    {
+     "check": "stUex3n12xfY3IadQXJeFRRMbWuBB+YpfTgkUSxxuo8=",
+     "data": "Hp+DlVFj5rZzXtr8ZaflNsc8ueG/Rr8chQWJGjzuUEq6YWetjTjixHXD8/IE4FBDkpaVyeAOOSnAuWk2Fa9SQXqDdrZqyvYDIWzcfFw9qYaJa9eroA=="
+    },
+    {
+     "check": "SL6Vz6utzAyS9izoVhALLGDf2H0a5J4yien/w7bLztw=",
+     "data": "inFFtFGd82J51Tz5dAyzIGO89BIneJBXGXajiIBV5MvTF90PYBArwitNurJ8i7hAnl3fBEwTKTuSJHmC8+oLuvv00siur7dgxH7jUlx35KiUqafSMw=="
+    }
+   ],
+   "fasit": "YhSW8ZTXGIgfV751v9dCMHLNN/j7QU9ui7DL4SE1dVD0h+WMAQe60YK/7kHBzvPr60THksocxhTW+KfQszR1sio9Kk9ZSsVTLSxopkG0p9Jn6hbhGA=="
+  },
+  "13": {
+   "quizText": "Hvilken julekalender har denne kjenningsmelodien?",
+   "hints": [
+    "NRKs julekalender fra 1999 – vist mange ganger siden.",
+    "Oppfølgeren het «Jul på Månetoppen»."
+   ],
+   "audio": "data/lyd/d68f0c67e4d1e75c6505549a.mp3",
+   "salt": "CPR1kQRHuBggJ40O7lU7Mw==",
+   "answers": [
+    {
+     "check": "65NoQExC0hcKa3uoGnfqiat7pDqoczXNclERiiw8PYE=",
+     "data": "RcNbO4OnspK8P49siNf+XGOtYiAC4OmBz1Bq7vHTuNnnvk68TBgDzqq8D8MtCxMJ8YcqLQfvVh9ryDNXPuTlLaWFvGx7Tp/0MZ+/lOTShmJQ3gb37GQ="
+    },
+    {
+     "check": "6oHwLtv0RdtOFdiVUkGPnCtGIWNcZHs++zZqm7tRPDM=",
+     "data": "SQLs6+NTPJqT6tn3O7n3VJyKc5WJj0slaPuSsFSUPyPem0TxNGxRflSg3/X3kWv4ro1VFOLC1aaohja3HeflAKR8q7r1Y9XWOB08134IojBjzqVsJg4="
+    }
+   ],
+   "fasit": "K0vmFyk4ts2zZf/SBfB4s6jYcSMwS5Qun9Dsw+emy09O17YqyHB+KP+LdsxtP0iYHAuoMGKTw/CTdjmTZ/nUvTkSTcDrggctbDBnoCwwByOqss1Ql2A="
   },
   "15": {
    "quizText": "Hvilken sang har denne introen?",
@@ -204,18 +244,18 @@
     "Artisten er blind, og startet karrieren som barnestjerne hos Motown."
    ],
    "audio": "data/lyd/daca07d41c38ac44fec852ea.mp3",
-   "salt": "/2Xm4hC8vMhq/6GgAq+hrg==",
+   "salt": "UDOwdbUKfwaIkhnsu3liVQ==",
    "answers": [
     {
-     "check": "U7O0HU3NiY1wr+turT7RoYCNdOAyXaAbW/oVHlHFf0E=",
-     "data": "guAgssgS/X7G7oWy5P/CyeclUEE/ldqXRjdenB3sULwwy2wQqRXtxTGuKSiAt1zoNWIVPcEIBxOEId4gmmEhYYZ/C4HVJt+ZRcVaBGKk4Txtwv4="
+     "check": "3Kxp7WXWo3gR1OPlHWgxbS3+ePgYOxwG20r1NXUN528=",
+     "data": "N6rxEKB4y28vGe8d1S6jqv6Erq3FxbxWooaA40Sonvvyj5z1yE3vqQg0ulYPUrG0VnUi2EfpIYRH5TOtmJUMhP4VVHkPxOQVFiKetdqDXNmuaZs="
     },
     {
-     "check": "wGWSHHRCJiJj1pzqY9UjtVjIoo1LzVfn1ZAUerlVGEQ=",
-     "data": "Nh/mDQkCQU5LHr06F5lAJoVu9OlGLEBIXlY7CE4lxYnUU0TcmiP2QRYt+w/+UI6ZB9iMzNQEkulWVsu6o3kkvbf0EhzZ7+mZrLKInuUpqsqD2kg="
+     "check": "oZlkKi4E4SU/vhnX3Rhi0ogaA5UnRCl+2ZZ3SNKFqsM=",
+     "data": "iNXa1W4FW3JdduLg458XMoItR7yNDAHbgyOjH6HD3FRl3YatJ8hTtr4dQXxZUVb/7fgm2p5tsm5qs2z+x7XgabWetblP/cUbKjrfPig2BrTP8VI="
     }
    ],
-   "fasit": "5wTK123Q2N9PYwOxWiHOWZYlzcWxF6noG8R/y+KujjUZmx1IuZ30QwX976IGC6ULpRLMEfgXgwxYKiIbB+jZuXZEEvYtzWEV1GYUg6J8mZc6iVY="
+   "fasit": "Ul+1uaA/GQZMQP+6FmjkNr9TFdUVHZWPwFwNi3p38LBG6cgKia6/OvgxgpjE0/olcvw7QMy3K4Gqw0BlcTtL+vlGm6ADTkGRopZfi4cg68ewfFc="
   }
  }
 }
